@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0A0F1C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مِضمار">
+<title>مِضمار | ATHLETIC PERFORMANCE</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+/* ===== FONTS ===== */
+@font-face{font-family:'ZIAN';src:url('assets/fonts/ZIAN-Light.otf') format('opentype');font-weight:300;font-display:swap}
+@font-face{font-family:'ZIAN';src:url('assets/fonts/ZIAN-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'ZIAN';src:url('assets/fonts/ZIAN-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'ZIAN';src:url('assets/fonts/ZIAN-SemiBold.otf') format('opentype');font-weight:600;font-display:swap}
+@font-face{font-family:'ZIAN';src:url('assets/fonts/ZIAN-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'Omar';src:url('assets/fonts/OmarArabic-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'KOMission';src:url('assets/fonts/KOMission-Black.otf') format('opentype');font-weight:900;font-display:swap}
+@font-face{font-family:'Setabr';src:url('assets/fonts/SetabrDisplay-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg-deep: #0A0F1C;
+  --bg-card: rgba(16, 24, 44, 0.75);
+  --bg-card-solid: #101C2C;
+  --bg-glass: rgba(255,255,255,0.04);
+  --bg-glass-hover: rgba(255,255,255,0.08);
+  --bg-input: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.08);
+  --border-glow: rgba(213,243,107,0.15);
+  --text-1: #F0F2F5;
+  --text-2: #8793A3;
+  --text-3: #5A6577;
+  --lime: #D5F36B;
+  --lime-dim: rgba(213,243,107,0.15);
+  --lime-glow: rgba(213,243,107,0.3);
+  --cyan: #56CCF2;
+  --red: #FF6B6B;
+  --orange: #F2994A;
+  --purple: #BB6BD9;
+  --green: #6FCF97;
+  --color-strength: #4A90D9;
+  --color-speed: #E8A838;
+  --color-endurance: #E06060;
+  --color-power: #9B59B6;
+  --color-general: #2ECC71;
+  --color-rest: #5A6577;
+  --font-ar: 'Omar', 'ZIAN', sans-serif;
+  --font-display: 'KOMission', 'ZIAN', sans-serif;
+  --font-en: 'Setabr', 'ZIAN', sans-serif;
+  --font-ui: 'ZIAN', sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 50%;
+  --sidebar-w: 260px;
+  --bottombar-h: 68px;
+}
+[data-theme="light"] {
+  --bg-deep: #F4F6F9;
+  --bg-card: rgba(255,255,255,0.85);
+  --bg-card-solid: #FFFFFF;
+  --bg-glass: rgba(0,0,0,0.03);
+  --bg-glass-hover: rgba(0,0,0,0.06);
+  --bg-input: rgba(0,0,0,0.04);
+  --border: rgba(0,0,0,0.08);
+  --border-glow: rgba(16,28,44,0.1);
+  --text-1: #101C2C;
+  --text-2: #5A6577;
+  --text-3: #8793A3;
+  --lime: #4A7A00;
+  --lime-dim: rgba(74,122,0,0.1);
+  --lime-glow: rgba(74,122,0,0.2);
+}
+/* ===== RESET ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font-ar);background:var(--bg-deep);color:var(--text-1);line-height:1.6;overflow-x:hidden;min-height:100vh;min-height:100dvh}
+button{border:none;background:none;cursor:pointer;font:inherit;color:inherit}
+input,textarea,select{font:inherit;color:var(--text-1);border:none;outline:none;background:var(--bg-input)}
+a{color:inherit;text-decoration:none}ul{list-style:none}img,svg{display:block;max-width:100%}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ===== SPLASH ===== */
+.splash{position:fixed;inset:0;background:#0A0F1C;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s,visibility .6s}
+.splash.gone{opacity:0;visibility:hidden;pointer-events:none}
+.splash-mark{width:88px;height:88px;margin-bottom:24px;animation:splashPulse 1.2s ease-in-out infinite}
+.splash h1{font-family:var(--font-display);font-size:2.2rem;color:#fff;letter-spacing:2px}
+.splash p{font-family:var(--font-en);font-size:.75rem;color:#D5F36B;letter-spacing:4px;margin-top:4px;text-transform:uppercase}
+@keyframes splashPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.7}}
+
+/* ===== LAYOUT ===== */
+.app{display:none;min-height:100vh;min-height:100dvh}
+.app.show{display:flex}
+.sidebar{position:fixed;top:0;right:0;width:var(--sidebar-w);height:100vh;height:100dvh;background:var(--bg-card);backdrop-filter:blur(20px);border-left:1px solid var(--border);display:flex;flex-direction:column;z-index:100;overflow-y:auto;overflow-x:hidden}
+.sidebar-head{padding:24px 20px 16px;display:flex;align-items:center;gap:12px}
+.sidebar-logo{width:42px;height:42px;flex-shrink:0}
+.sidebar-brand{display:flex;flex-direction:column}
+.sidebar-brand .ar{font-family:var(--font-display);font-size:1.15rem;line-height:1.2}
+.sidebar-brand .en{font-family:var(--font-en);font-size:.6rem;color:var(--lime);letter-spacing:2px;text-transform:uppercase}
+.sidebar-nav{flex:1;padding:8px 12px}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:var(--radius-md);font-size:.88rem;font-weight:500;color:var(--text-2);transition:all .2s;margin-bottom:2px}
+.nav-btn:hover{background:var(--bg-glass-hover);color:var(--text-1)}
+.nav-btn.active{background:var(--lime-dim);color:var(--lime);font-weight:600}
+.nav-btn .icon{width:20px;height:20px;flex-shrink:0;opacity:.7}
+.nav-btn.active .icon{opacity:1}
+.sidebar-foot{padding:16px;border-top:1px solid var(--border)}
+.theme-btn{display:flex;align-items:center;gap:8px;padding:10px;border-radius:var(--radius-md);font-size:.82rem;color:var(--text-2);width:100%;transition:background .2s}
+.theme-btn:hover{background:var(--bg-glass-hover)}
+.main{flex:1;margin-right:var(--sidebar-w);min-height:100vh;min-height:100dvh}
+.page{display:none;animation:fadeUp .35s ease}.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.page-head{padding:28px 32px 20px}
+.page-head h1{font-family:var(--font-display);font-size:1.6rem;margin-bottom:2px}
+.page-head .sub{font-size:.85rem;color:var(--text-2)}
+.page-body{padding:0 32px 40px}
+
+/* Bottom nav */
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;height:var(--bottombar-h);background:var(--bg-card);backdrop-filter:blur(20px);border-top:1px solid var(--border);z-index:100;padding:0 8px;align-items:center;justify-content:space-around}
+.bnav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 12px;border-radius:var(--radius-sm);font-size:.65rem;color:var(--text-3);transition:color .2s}
+.bnav-btn svg{width:22px;height:22px}
+.bnav-btn.active{color:var(--lime)}
+.bnav-btn.active svg{filter:drop-shadow(0 0 6px var(--lime-glow))}
+
+/* ===== CARDS ===== */
+.card{background:var(--bg-card);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px;transition:border-color .2s}
+.card:hover{border-color:var(--border-glow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-family:var(--font-ui);font-weight:600;font-size:.95rem}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:600;font-family:var(--font-ui)}
+.badge-lime{background:var(--lime-dim);color:var(--lime)}
+.badge-green{background:rgba(111,207,151,.15);color:var(--green)}
+.badge-red{background:rgba(255,107,107,.15);color:var(--red)}
+.badge-cyan{background:rgba(86,204,242,.15);color:var(--cyan)}
+.badge-orange{background:rgba(242,153,74,.15);color:var(--orange)}
+.badge-purple{background:rgba(187,107,217,.15);color:var(--purple)}
+.grid{display:grid;gap:16px}.grid-2{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}
+
+/* ===== STAT TILES ===== */
+.stat{text-align:center;padding:16px 8px}
+.stat-val{font-family:var(--font-en);font-size:1.8rem;font-weight:700;line-height:1.1;background:linear-gradient(135deg,var(--lime),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-val.plain{background:none;-webkit-text-fill-color:var(--text-1);font-size:1.4rem}
+.stat-label{font-size:.72rem;color:var(--text-2);margin-top:4px}
+
+/* ===== PROGRESS RING ===== */
+.ring-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.ring-bg{fill:none;stroke:var(--border);stroke-width:8}
+.ring-fill{fill:none;stroke:url(#limeGrad);stroke-width:8;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .8s ease}
+.ring-text{position:absolute;font-family:var(--font-en);font-size:1.6rem;font-weight:700;color:var(--lime)}
+.pbar{height:6px;background:var(--bg-glass);border-radius:3px;overflow:hidden;margin-top:10px}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));border-radius:3px;transition:width .6s ease}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:var(--radius-md);font-weight:600;font-size:.88rem;transition:all .2s;cursor:pointer}
+.btn-primary{background:var(--lime);color:#0A0F1C}
+.btn-primary:hover{box-shadow:0 0 20px var(--lime-glow);transform:translateY(-1px)}
+.btn-secondary{background:var(--bg-glass);color:var(--text-1);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--bg-glass-hover)}
+.btn-danger{background:rgba(255,107,107,.15);color:var(--red)}
+.btn-sm{padding:6px 14px;font-size:.8rem}.btn-lg{padding:14px 28px;font-size:1rem}
+.btn-block{display:flex;width:100%}
+
+/* ===== FORMS ===== */
+.input{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 14px;font-size:.88rem;width:100%;transition:border-color .2s}
+.input:focus{border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-dim)}
+textarea.input{min-height:80px;resize:vertical}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px;color:var(--text-2)}
+
+/* ===== ALERTS ===== */
+.alert{display:flex;gap:10px;padding:14px 16px;border-radius:var(--radius-md);font-size:.84rem;margin-bottom:16px;line-height:1.5}
+.alert-warn{background:rgba(242,153,74,.1);border:1px solid rgba(242,153,74,.2);color:var(--orange)}
+.alert-info{background:rgba(86,204,242,.08);border:1px solid rgba(86,204,242,.15);color:var(--cyan)}
+.alert-ok{background:rgba(111,207,151,.08);border:1px solid rgba(111,207,151,.15);color:var(--green)}
+.alert-danger{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.15);color:var(--red)}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-120%);padding:12px 24px;border-radius:var(--radius-md);font-size:.85rem;font-weight:600;z-index:9000;transition:transform .3s ease;backdrop-filter:blur(12px)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast-ok{background:rgba(111,207,151,.9);color:#0A0F1C}
+.toast-warn{background:rgba(242,153,74,.9);color:#0A0F1C}
+.toast-err{background:rgba(255,107,107,.9);color:#fff}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:8000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg-card-solid);border:1px solid var(--border);border-radius:var(--radius-xl);width:100%;max-width:500px;max-height:85vh;overflow-y:auto;animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 12px}
+.modal-head h3{font-family:var(--font-ui);font-size:1.05rem}
+.modal-body{padding:4px 24px 24px}
+.modal-foot{padding:12px 24px 20px;border-top:1px solid var(--border);display:flex;gap:8px}
+
+/* ===== WEEK TABS ===== */
+.week-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+.week-tabs::-webkit-scrollbar{display:none}
+.week-tab{flex-shrink:0;padding:8px 16px;border-radius:var(--radius-md);font-size:.82rem;font-weight:600;color:var(--text-2);background:var(--bg-glass);border:1px solid transparent;transition:all .2s;white-space:nowrap}
+.week-tab.active{background:var(--lime-dim);color:var(--lime);border-color:rgba(213,243,107,.2)}
+
+/* ===== DAY ROW ===== */
+.day-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--radius-md);cursor:pointer;transition:background .2s;border:1px solid transparent;margin-bottom:4px}
+.day-row:hover{background:var(--bg-glass-hover)}
+.day-row.today{border-color:rgba(213,243,107,.25);background:var(--lime-dim)}
+.day-row.done{opacity:.6}
+.day-date{text-align:center;min-width:42px}
+.day-num{font-family:var(--font-en);font-size:1.1rem;font-weight:700}
+.day-name{font-size:.65rem;color:var(--text-2)}
+.day-dot{width:10px;height:10px;border-radius:var(--radius-full);flex-shrink:0}
+.day-info{flex:1}
+.day-type{font-weight:600;font-size:.88rem}
+.day-meta{font-size:.72rem;color:var(--text-2)}
+
+/* ===== EXERCISE CARDS ===== */
+.ex-card{background:var(--bg-glass);border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:10px;overflow:hidden;transition:border-color .3s}
+.ex-card.done{border-color:rgba(111,207,151,.3)}
+.ex-card.done .ex-head::after{content:'✓';color:var(--green);font-weight:700;font-size:1.1rem}
+.ex-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;transition:background .15s}
+.ex-head:hover{background:var(--bg-glass-hover)}
+.ex-name{font-weight:600;font-size:.9rem}
+.ex-name-en{font-family:var(--font-en);font-size:.72rem;color:var(--text-3);display:block;margin-top:1px}
+.ex-sets{font-family:var(--font-en);font-size:.82rem;color:var(--text-2);direction:ltr}
+.ex-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.ex-card.open .ex-body{max-height:5000px}
+.ex-content{padding:0 16px 16px}
+.ex-desc{font-size:.82rem;color:var(--text-2);line-height:1.7;padding:8px 12px;background:var(--bg-glass);border-radius:var(--radius-sm);margin-bottom:12px;border-right:3px solid var(--lime)}
+.ex-section{margin-bottom:12px}
+.ex-section h4{font-size:.78rem;font-weight:600;color:var(--lime);margin-bottom:6px;font-family:var(--font-ui);display:flex;align-items:center;gap:6px}
+.ex-section p,.ex-section li{font-size:.82rem;color:var(--text-2);line-height:1.6}
+.ex-section ul{padding-right:16px}
+.ex-section li{margin-bottom:4px;position:relative}.ex-section li::marker{color:var(--lime)}
+.ex-meta-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ex-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;font-size:.7rem;background:var(--bg-glass);color:var(--text-2);border:1px solid var(--border)}
+.ex-tag svg{width:12px;height:12px}
+.rpe-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:12px;font-size:.74rem;font-weight:700;font-family:var(--font-en)}
+.rpe-low{background:rgba(111,207,151,.12);color:var(--green)}
+.rpe-mid{background:rgba(242,153,74,.12);color:var(--orange)}
+.rpe-high{background:rgba(255,107,107,.12);color:var(--red)}
+.ex-two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ex-info-box{padding:10px 12px;background:var(--bg-glass);border-radius:var(--radius-sm);font-size:.8rem}
+.ex-info-box .label{font-size:.7rem;color:var(--lime);font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.ex-info-box .val{color:var(--text-2);line-height:1.5}
+
+/* ===== LOG GRID ===== */
+.log-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.log-field label{font-size:.7rem;color:var(--text-3);display:block;margin-bottom:4px}
+.log-field input{width:100%;padding:8px 10px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-en);font-size:.85rem;text-align:center;color:var(--text-1)}
+.log-field input:focus{border-color:var(--lime)}
+
+/* ===== DIFFICULTY ===== */
+.diff-row{display:flex;gap:6px;margin-bottom:12px}
+.diff-btn{width:36px;height:36px;border-radius:var(--radius-full);background:var(--bg-glass);border:1px solid var(--border);font-family:var(--font-en);font-weight:700;font-size:.85rem;color:var(--text-2);transition:all .2s}
+.diff-btn.active{background:var(--lime);color:#0A0F1C;border-color:var(--lime)}
+
+/* ===== TIMER ===== */
+.timer-block{text-align:center;padding:20px;background:var(--bg-glass);border-radius:var(--radius-lg);margin-bottom:16px;position:relative;overflow:hidden}
+.timer-block::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(213,243,107,.03),rgba(86,204,242,.03));pointer-events:none}
+.timer-time{font-family:var(--font-en);font-size:3.2rem;font-weight:700;letter-spacing:3px;color:var(--text-1);line-height:1;transition:color .3s}
+.timer-time.warn{color:var(--orange);animation:timerPulse .6s ease infinite}
+.timer-time.critical{color:var(--red);animation:timerPulse .4s ease infinite}
+@keyframes timerPulse{0%,100%{opacity:1}50%{opacity:.6}}
+.timer-label{font-size:.75rem;color:var(--text-2);margin-top:8px;font-weight:500}
+.timer-controls{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.timer-btn{width:46px;height:46px;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .25s}
+.timer-play{background:var(--lime);color:#0A0F1C}
+.timer-play:hover{box-shadow:0 0 20px var(--lime-glow);transform:scale(1.08)}
+.timer-pause{background:var(--orange);color:#fff}
+.timer-pause:hover{box-shadow:0 0 16px rgba(242,153,74,.4)}
+.timer-reset{background:var(--bg-glass);border:1px solid var(--border);color:var(--text-2)}
+.timer-reset:hover{background:var(--bg-glass-hover)}
+.timer-lap{background:var(--bg-glass);border:1px solid rgba(86,204,242,.3);color:var(--cyan)}
+.timer-lap:hover{background:rgba(86,204,242,.1)}
+/* Timer Progress Bar */
+.timer-progress{width:100%;height:6px;background:var(--bg-glass);border-radius:3px;margin-top:14px;overflow:hidden;position:relative}
+.timer-progress-fill{height:100%;border-radius:3px;transition:width .3s linear;position:relative}
+.timer-progress-fill.normal{background:linear-gradient(90deg,var(--lime),var(--cyan))}
+.timer-progress-fill.warn{background:var(--orange)}
+.timer-progress-fill.critical{background:var(--red);animation:progressPulse 1s ease infinite}
+@keyframes progressPulse{0%,100%{opacity:1}50%{opacity:.7}}
+/* Section Pills */
+.section-pills{display:flex;gap:6px;overflow-x:auto;padding:10px 0;-webkit-overflow-scrolling:touch}
+.section-pills::-webkit-scrollbar{display:none}
+.section-pill{flex-shrink:0;padding:6px 14px;border-radius:20px;font-size:.72rem;font-weight:600;background:var(--bg-glass);color:var(--text-3);border:1px solid transparent;transition:all .3s;white-space:nowrap;cursor:pointer}
+.section-pill.active{background:var(--lime-dim);color:var(--lime);border-color:rgba(213,243,107,.25)}
+.section-pill.done{background:rgba(111,207,151,.1);color:var(--green);border-color:rgba(111,207,151,.2)}
+.section-pill .pill-time{font-family:var(--font-en);font-size:.65rem;margin-right:4px;opacity:.7}
+/* Interval Timer */
+.interval-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px}
+.interval-modes{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.interval-mode-btn{padding:8px 16px;border-radius:20px;font-size:.78rem;font-weight:600;background:var(--bg-glass);color:var(--text-2);border:1px solid var(--border);transition:all .2s}
+.interval-mode-btn.active{background:var(--lime);color:#0A0F1C;border-color:var(--lime)}
+.interval-config{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.interval-stat{text-align:center;padding:8px;background:var(--bg-glass);border-radius:var(--radius-sm)}
+.interval-stat .val{font-family:var(--font-en);font-size:1.6rem;font-weight:700;color:var(--lime)}
+.interval-stat .lbl{font-size:.68rem;color:var(--text-2);margin-top:2px}
+.interval-phase{font-size:1rem;font-weight:700;padding:8px 20px;border-radius:var(--radius-md);margin-bottom:10px;display:inline-block}
+.interval-phase.work{background:rgba(213,243,107,.15);color:var(--lime)}
+.interval-phase.rest-phase{background:rgba(255,107,107,.12);color:var(--red)}
+.interval-phase.prepare{background:rgba(86,204,242,.12);color:var(--cyan)}
+/* Mini Timer Enhanced */
+.mini-timer{text-align:center;padding:14px;background:var(--bg-input);border-radius:var(--radius-md);margin-bottom:12px;position:relative;border:1px solid var(--border);transition:border-color .3s}
+.mini-timer.running{border-color:rgba(213,243,107,.3)}
+.mini-timer .timer-time{font-size:1.5rem}
+.mini-timer .timer-controls{margin-top:10px;gap:8px}
+.mini-timer .timer-btn{width:36px;height:36px;font-size:.9rem}
+.mini-timer .timer-progress{margin-top:10px;height:4px}
+/* Rest Countdown Ring */
+.rest-ring{position:relative;display:inline-block;margin-bottom:4px}
+.rest-ring svg{transform:rotate(-90deg)}
+.rest-ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-size:1.3rem;font-weight:700;color:var(--text-1)}
+
+/* ===== BAR CHART ===== */
+.bars{display:flex;align-items:flex-end;gap:8px;height:140px;padding:12px 0}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar-fill{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(to top,var(--lime),var(--cyan));min-height:4px;transition:height .5s ease}
+.bar-lbl{font-size:.65rem;color:var(--text-3)}
+
+/* ===== VOLUME CONTROL ===== */
+.vol-wrap{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-top:4px}
+.vol-wrap input[type=range]{flex:1;accent-color:var(--lime);height:4px}
+.vol-icon{font-size:.9rem;cursor:pointer}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .sidebar{display:none}
+  .bnav{display:flex;padding-bottom:env(safe-area-inset-bottom,0)}
+  .main{margin-right:0;padding-bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom,0) + 20px)}
+  .page-head{padding:16px 14px 10px;position:sticky;top:0;background:var(--bg-deep);z-index:50;border-bottom:1px solid var(--border)}
+  .page-head h1{font-size:1.2rem}
+  .page-body{padding:0 12px 28px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .log-grid{grid-template-columns:1fr 1fr}
+  .card{padding:14px;margin-bottom:12px;border-radius:var(--radius-md)}
+  .card-head{margin-bottom:10px}
+  .card-title{font-size:.88rem}
+  .stat-val{font-size:1.5rem}
+  .stat-label{font-size:.68rem}
+  .ring-wrap{width:100px!important;height:100px!important}
+  .ring-wrap svg{width:100px;height:100px}
+  .ring-text{font-size:1.3rem}
+  .timer-block{padding:14px}
+  .timer-time{font-size:2.4rem;letter-spacing:1px}
+  .timer-btn{width:42px;height:42px;font-size:1rem}
+  .timer-controls{gap:10px;margin-top:10px}
+  .timer-label{font-size:.7rem;margin-top:6px}
+  .mini-timer .timer-time{font-size:1.3rem}
+  .mini-timer .timer-btn{width:32px;height:32px;font-size:.8rem}
+  .mini-timer{padding:10px}
+  .section-pills{padding:8px 0;gap:5px}
+  .section-pill{padding:5px 10px;font-size:.68rem}
+  .interval-panel{padding:14px}
+  .interval-config{grid-template-columns:repeat(2,1fr);gap:8px}
+  .interval-stat .val{font-size:1.3rem}
+  .interval-modes{gap:5px}
+  .interval-mode-btn{padding:6px 12px;font-size:.72rem}
+  .ex-card{margin-bottom:8px}
+  .ex-head{padding:12px 14px}
+  .ex-name{font-size:.85rem}
+  .ex-name-en{font-size:.68rem}
+  .ex-sets{font-size:.78rem}
+  .ex-content{padding:0 12px 14px}
+  .ex-desc{font-size:.78rem;padding:6px 10px}
+  .ex-section h4{font-size:.74rem}
+  .ex-section p,.ex-section li{font-size:.78rem}
+  .ex-two-col{grid-template-columns:1fr}
+  .ex-meta-row{gap:4px}
+  .ex-tag{padding:2px 8px;font-size:.66rem}
+  .rpe-badge{padding:3px 10px;font-size:.7rem}
+  .ex-info-box{padding:8px 10px;font-size:.76rem}
+  .ex-info-box .label{font-size:.66rem}
+  .log-field input{padding:7px 8px;font-size:.82rem}
+  .log-field label{font-size:.66rem}
+  .diff-btn{width:32px;height:32px;font-size:.8rem}
+  .btn{padding:9px 16px;font-size:.82rem}
+  .btn-lg{padding:12px 22px;font-size:.9rem}
+  .input{padding:9px 12px;font-size:.84rem}
+  .form-label{font-size:.76rem}
+  .week-tabs{gap:4px;padding-bottom:8px}
+  .week-tab{padding:7px 12px;font-size:.76rem}
+  .day-row{padding:12px 12px;gap:10px;margin-bottom:3px}
+  .day-num{font-size:1rem}
+  .day-name{font-size:.62rem}
+  .day-type{font-size:.82rem}
+  .day-meta{font-size:.68rem}
+  .day-dot{width:8px;height:8px}
+  .alert{padding:10px 12px;font-size:.78rem;gap:8px}
+  .modal{max-width:calc(100vw - 24px);max-height:90vh;border-radius:var(--radius-lg)}
+  .modal-head{padding:16px 18px 10px}
+  .modal-body{padding:4px 18px 18px}
+  .modal-foot{padding:10px 18px 16px}
+  .bars{height:110px;gap:5px}
+  .bar-lbl{font-size:.6rem}
+  .vol-wrap{padding:6px 8px}
+  .toast{top:auto;bottom:calc(var(--bottombar-h) + env(safe-area-inset-bottom,0) + 12px);font-size:.8rem;padding:10px 20px;max-width:calc(100vw - 32px)}
+  .rest-ring svg{width:60px;height:60px}
+  .rest-ring-text{font-size:1rem}
+}
+/* Small phones (iPhone SE, etc) */
+@media(max-width:375px){
+  .page-head h1{font-size:1.05rem}
+  .timer-time{font-size:2rem}
+  .stat-val{font-size:1.3rem}
+  .card{padding:12px}
+  .grid-2{grid-template-columns:1fr}
+  .interval-config{grid-template-columns:1fr 1fr}
+  .bnav-btn span{font-size:.6rem}
+  .bnav-btn svg{width:20px;height:20px}
+}
+/* Tablet */
+@media(min-width:769px) and (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .page-body{padding:0 24px 36px}
+}
+/* Landscape phone */
+@media(max-width:768px) and (orientation:landscape){
+  .page-head{padding:10px 14px 8px;position:relative}
+  .bnav{height:52px}
+  .main{padding-bottom:calc(52px + env(safe-area-inset-bottom,0) + 12px)}
+  .timer-time{font-size:1.8rem}
+  .timer-block{padding:10px}
+  .card{padding:10px}
+}
+/* Touch improvements */
+@media(hover:none) and (pointer:coarse){
+  .nav-btn,.bnav-btn,.btn,.week-tab,.day-row,.ex-head,.section-pill,.interval-mode-btn,.diff-btn,.timer-btn{
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation
+  }
+  .btn{min-height:44px}
+  .timer-btn{min-width:44px;min-height:44px}
+  .diff-btn{min-width:40px;min-height:40px}
+  .day-row{min-height:52px}
+  .ex-head{min-height:48px}
+  .bnav-btn{min-width:48px;min-height:48px}
+}
+/* PWA standalone mode */
+@media(display-mode:standalone){
+  .page-head{padding-top:env(safe-area-inset-top,16px)}
+}
+@media print{.sidebar,.bnav,.timer-controls,.btn,.theme-btn{display:none!important}.main{margin:0}body{background:#fff;color:#000}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important}}
+
+/* ===== UTILITY ===== */
+.hidden{display:none!important}.tc{text-align:center}.muted{color:var(--text-2)}
+.text-en{font-family:var(--font-en);direction:ltr;display:inline-block}
+.mb-sm{margin-bottom:8px}.mb-md{margin-bottom:16px}.mb-lg{margin-bottom:24px}
+.mt-sm{margin-top:8px}.mt-md{margin-top:16px}.mt-lg{margin-top:24px}
+.flex{display:flex}.flex-center{display:flex;align-items:center}.gap-sm{gap:8px}.gap-md{gap:16px}
+.jb{justify-content:space-between}.fw{width:100%}
+</style>
+</head>
+<body>
+
+<!-- SVG DEFS -->
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="limeGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D5F36B"/><stop offset="100%" stop-color="#56CCF2"/></linearGradient></defs></svg>
+
+<!-- SPLASH -->
+<div class="splash" id="splash">
+  <svg class="splash-mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#101C2C"/><g transform="translate(10,10)"><path d="M5 42Q5 5 22 5L38 5" stroke="#D5F36B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M5 42Q11 16 25 14L38 14" stroke="#D5F36B" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M5 42Q16 27 28 25L38 25" stroke="#D5F36B" stroke-width="5" fill="none" stroke-linecap="round" opacity=".3"/><path d="M34 0L42 5L34 10" stroke="#D5F36B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+  <h1>مِضمار</h1>
+  <p>Train Smart. Move Strong.</p>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOv" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button onclick="closeModal()" style="font-size:1.2rem;color:var(--text-2)">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-head">
+    <svg class="sidebar-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#101C2C"/><g transform="translate(10,10)"><path d="M5 42Q5 5 22 5L38 5" stroke="#D5F36B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M5 42Q11 16 25 14L38 14" stroke="#D5F36B" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M5 42Q16 27 28 25L38 25" stroke="#D5F36B" stroke-width="5" fill="none" stroke-linecap="round" opacity=".3"/><path d="M34 0L42 5L34 10" stroke="#D5F36B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+    <div class="sidebar-brand"><span class="ar">مِضمار</span><span class="en">Athletic Performance</span></div>
+  </div>
+  <div class="sidebar-nav" id="sideNav">
+    <button class="nav-btn active" data-p="dashboard"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4 13h6a1 1 0 001-1V4a1 1 0 00-1-1H4a1 1 0 00-1 1v8a1 1 0 001 1zm0 8h6a1 1 0 001-1v-4a1 1 0 00-1-1H4a1 1 0 00-1 1v4a1 1 0 001 1zm10 0h6a1 1 0 001-1v-8a1 1 0 00-1-1h-6a1 1 0 00-1 1v8a1 1 0 001 1zm0-18v4a1 1 0 001 1h6a1 1 0 001-1V3a1 1 0 00-1-1h-6a1 1 0 00-1 1z"/></svg>الرئيسية</button>
+    <button class="nav-btn" data-p="calendar"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V3a1 1 0 00-2 0v1H8V3a1 1 0 00-2 0v1H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V10h14v10z"/></svg>التقويم</button>
+    <button class="nav-btn" data-p="today"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>تمرين اليوم</button>
+    <button class="nav-btn" data-p="stats"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>الإحصائيات</button>
+    <button class="nav-btn" data-p="tests"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>الاختبارات</button>
+    <button class="nav-btn" data-p="recovery"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>الاستشفاء</button>
+    <button class="nav-btn" data-p="coach"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>إعدادات المدرب</button>
+    <button class="nav-btn" data-p="export"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>التصدير</button>
+  </div>
+  <div class="sidebar-foot">
+    <button class="theme-btn" onclick="toggleTheme()"><span id="themeIcon">☀️</span><span id="themeLabel">الوضع الفاتح</span></button>
+    <div class="vol-wrap"><span class="vol-icon" onclick="Snd.toggleMute()">🔊</span><input type="range" min="0" max="100" value="60" oninput="Snd.setVol(this.value/100)"><span style="font-size:.7rem;color:var(--text-3)" id="volLbl">60%</span></div>
+  </div>
+</nav>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav" id="bnav">
+  <button class="bnav-btn active" data-p="dashboard"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 13h6a1 1 0 001-1V4a1 1 0 00-1-1H4a1 1 0 00-1 1v8a1 1 0 001 1zm0 8h6a1 1 0 001-1v-4a1 1 0 00-1-1H4a1 1 0 00-1 1v4a1 1 0 001 1zm10 0h6a1 1 0 001-1v-8a1 1 0 00-1-1h-6a1 1 0 00-1 1v8a1 1 0 001 1zm0-18v4a1 1 0 001 1h6a1 1 0 001-1V3a1 1 0 00-1-1h-6a1 1 0 00-1 1z"/></svg><span>الرئيسية</span></button>
+  <button class="bnav-btn" data-p="calendar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V3a1 1 0 00-2 0v1H8V3a1 1 0 00-2 0v1H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V10h14v10z"/></svg><span>التقويم</span></button>
+  <button class="bnav-btn" data-p="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg><span>التمرين</span></button>
+  <button class="bnav-btn" data-p="stats"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg><span>إحصائيات</span></button>
+  <button class="bnav-btn" data-p="recovery"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>استشفاء</span></button>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+  <!-- DASHBOARD -->
+  <div class="page active" id="pg-dashboard">
+    <div class="page-head"><h1>مِضمار <span style="font-family:var(--font-en);font-size:.7rem;color:var(--lime);letter-spacing:2px;vertical-align:middle">ATHLETIC PERFORMANCE</span></h1><div class="sub">قوة · سرعة · رشاقة · تحمّل</div></div>
+    <div class="page-body">
+      <div class="grid grid-4 mb-md">
+        <div class="card stat"><div class="stat-label">بداية البرنامج</div><div class="stat-val plain">10 ديسمبر</div></div>
+        <div class="card stat"><div class="stat-label">نهاية البرنامج</div><div class="stat-val plain">3 فبراير</div></div>
+        <div class="card stat"><div class="stat-label">مدة البرنامج</div><div class="stat-val plain">56 يومًا</div></div>
+        <div class="card stat"><div class="stat-label">الأسبوع الحالي</div><div class="stat-val" id="dWeek">1</div></div>
+      </div>
+      <div class="grid grid-2 mb-md">
+        <div class="card tc"><div class="card-head"><span class="card-title">الإنجاز</span></div><div class="ring-wrap" style="width:130px;height:130px;margin:0 auto"><svg width="130" height="130"><circle class="ring-bg" cx="65" cy="65" r="54"/><circle class="ring-fill" id="dRing" cx="65" cy="65" r="54" stroke-dasharray="339.29" stroke-dashoffset="339.29"/></svg><span class="ring-text" id="dPct">0%</span></div><div class="muted mt-sm" style="font-size:.8rem" id="dCount">0 / 40 حصة</div></div>
+        <div class="card"><div class="card-head"><span class="card-title">تمرين اليوم</span></div><div id="dToday"></div></div>
+      </div>
+      <div class="card mb-md"><div class="card-head"><span class="card-title">ملخص الأسبوع</span><span class="badge badge-lime" id="dWeekBadge">الأسبوع 1</span></div><div id="dWeekInfo"></div><div class="pbar"><div class="pbar-fill" id="dWeekBar" style="width:0%"></div></div></div>
+      <div class="alert alert-warn"><span style="font-size:1.2rem">⚠️</span><div><strong>العمر 13 عامًا — تنبيهات السلامة:</strong><br><span style="font-size:.8rem">لا اختبار أقصى وزن (1RM). التقنية الصحيحة قبل زيادة الحمل. التوقف فورًا عند أي ألم. القفزات والسرعة بإشراف المدرب فقط. لا تدريب حتى الفشل العضلي.</span></div></div>
+    </div>
+  </div>
+  <!-- CALENDAR -->
+  <div class="page" id="pg-calendar"><div class="page-head"><h1>التقويم التدريبي</h1><div class="sub">8 أسابيع · 56 يومًا · 40 حصة</div></div><div class="page-body"><div class="week-tabs mb-md" id="weekTabs"></div><div class="alert alert-info mb-md" id="weekInstr" style="display:none"></div><div id="calDays"></div></div></div>
+  <!-- TODAY -->
+  <div class="page" id="pg-today"><div class="page-head" id="todayHead"><h1>تمرين اليوم</h1><div class="sub" id="todaySub"></div></div><div class="page-body" id="todayBody"></div></div>
+  <!-- STATS -->
+  <div class="page" id="pg-stats"><div class="page-head"><h1>الإحصائيات</h1><div class="sub">تتبع تطورك عبر البرنامج</div></div><div class="page-body" id="statsBody"></div></div>
+  <!-- TESTS -->
+  <div class="page" id="pg-tests"><div class="page-head"><h1>الاختبارات الرياضية</h1><div class="sub">قياس الأداء: الأسبوع 1 مقابل الأسبوع 8</div></div><div class="page-body" id="testsBody"></div></div>
+  <!-- RECOVERY -->
+  <div class="page" id="pg-recovery"><div class="page-head"><h1>الاستشفاء والتعافي</h1><div class="sub">سجّل حالتك اليومية</div></div><div class="page-body" id="recBody"></div></div>
+  <!-- COACH -->
+  <div class="page" id="pg-coach"><div class="page-head"><h1>إعدادات المدرب</h1><div class="sub">تعديل الأحمال والتعليمات</div></div><div class="page-body" id="coachBody"></div></div>
+  <!-- EXPORT -->
+  <div class="page" id="pg-export"><div class="page-head"><h1>التصدير والنسخ الاحتياطي</h1><div class="sub">حفظ واسترجاع بيانات التدريب</div></div><div class="page-body" id="exportBody"></div></div>
+</main>
+</div>
+
+<script>
+// =====================================================================
+// DATA — قاعدة بيانات التمارين المفصّلة (مستوى متوسط-صعب)
+// =====================================================================
+const PROGRAM={startDate:'2026-12-10',endDate:'2027-02-03',totalDays:56,totalSessions:40,athleteAge:13};
+const WEEK_INSTRUCTIONS={
+1:{subtitle:'أسبوع التأسيس',description:'تعلّم الأنماط الحركية الصحيحة بحمل خفيف–متوسط. ركّز على الوضعيات والتنفس. الهدف: إتقان الحركة لا الوزن.'},
+2:{subtitle:'تثبيت القاعدة',description:'ثبّت الأنماط. زد من التكرارات 10–15% إذا كانت التقنية سليمة. أدخل إيقاع الحركة (تمبو).'},
+3:{subtitle:'زيادة تدريجية',description:'ارفع الحمل بنسبة 5–10%. أدخل مزيدًا من التنوع في تمارين الرشاقة. ابدأ بمتابعة RPE.'},
+4:{subtitle:'أسبوع التحميل',description:'أعلى حجم تدريبي في الدورة الأولى. انتبه لعلامات الإرهاق وسجّل الاستشفاء يوميًا.'},
+5:{subtitle:'أسبوع التفريغ',description:'خفّض الحمل 20–30%. حافظ على التقنية مع استشفاء كامل. اغتنم الفرصة لتحسين المرونة.'},
+6:{subtitle:'إعادة البناء',description:'ابنِ على مكاسب التفريغ. ارفع الحمل لمستويات أعلى من الأسبوع الرابع تدريجيًا.'},
+7:{subtitle:'ذروة التحميل',description:'أعلى شدة وحجم في البرنامج. التغذية والنوم أساسيان. سجّل كل شيء.'},
+8:{subtitle:'أسبوع الاختبار النهائي',description:'اختبار بعدي + تخفيف. قارن النتائج بالأسبوع الأول. احتفل بالتقدم!'}
+};
+const DAY_TYPES={4:{id:'strength-a',name:'القوة الشاملة A',nameEn:'Strength A',color:'var(--color-strength)'},5:{id:'speed',name:'السرعة والرشاقة',nameEn:'Speed & Agility',color:'var(--color-speed)'},6:{id:'rest',name:'راحة واستشفاء',nameEn:'Rest',color:'var(--color-rest)'},0:{id:'endurance',name:'التحمل',nameEn:'Endurance',color:'var(--color-endurance)'},1:{id:'strength-b',name:'القوة الانفجارية B',nameEn:'Power B',color:'var(--color-power)'},2:{id:'general',name:'الإعداد البدني',nameEn:'General Prep',color:'var(--color-general)'},3:{id:'rest',name:'راحة واستشفاء',nameEn:'Rest',color:'var(--color-rest)'}};
+
+const EXERCISES_DB={
+// ==================== STRENGTH A ====================
+'goblet-squat':{nameAr:'سكوات الكأس',nameEn:'Goblet Squat',desc:'تمرين أساسي لبناء قوة الأرجل والجذع. يعتبر من أفضل تمارين السكوات للمبتدئين والمتوسطين لأن حمل الدمبل أمام الصدر يُجبر الجذع على البقاء منتصبًا ويُعلّم النمط الحركي الصحيح للقرفصاء. يستهدف الفخذ الأمامي والمؤخرة وعضلات الجذع العميقة بشكل متكامل.',muscles:['الفخذ الأمامي (Quadriceps)','المؤخرة (Glutes)','الجذع (Core)','أسفل الظهر (Erectors)','الكتف الأمامي (مساعد)'],equipment:['دمبل واحد متوسط الوزن'],sets:5,reps:'8–10',restSec:60,startPosition:'قف باتساع الكتفين أو أوسع قليلاً. أمسك الدمبل بكلتا اليدين عند مستوى الصدر مع إبقاء المرفقين لأسفل. الظهر مستقيم والنظر للأمام.',steps:['خذ شهيقًا عميقًا واشد عضلات البطن.','ادفع الوركين للخلف وللأسفل كأنك تجلس على كرسي خلفك.','أنزل ببطء (عدّ 3 ثوانٍ) حتى يوازي الفخذان الأرض أو أعمق إذا سمحت المرونة.','حافظ على الصدر مرفوعًا والمرفقين بين الركبتين.','ادفع من الكعبين بقوة للعودة للوقوف مع زفير قوي.','اضغط المؤخرة في أعلى الحركة.'],breathing:'شهيق أثناء النزول — زفير قوي أثناء الصعود',tempo:'3-1-2-0 (3 نزول، 1 ثبات أسفل، 2 صعود، 0 أعلى)',commonMistakes:['انهيار الركبتين للداخل — ادفعهما للخارج بمحاذاة أصابع القدم.','ميل الجذع للأمام بشكل مفرط — ارفع الصدر وشد البطن.','رفع الكعبين عن الأرض — وسّع الوقفة قليلاً.','عدم النزول عميقًا بما يكفي — استهدف ما تحت التوازي.'],warnings:['ابدأ بوزن خفيف (4-6 كجم) حتى تُتقن الحركة تمامًا.','إذا شعرت بألم في الركبة، تأكد من أن القدمين مفتوحتان بزاوية 30°.'],progression:'زد الوزن 1-2 كجم كل أسبوعين عند إتمام 4×10 بتقنية سليمة.',regression:'نفذ سكوات وزن الجسم أو استخدم كرسي خلفك كمرجع للعمق.',rpe:'7-8',category:'strength-a'},
+
+'db-floor-press':{nameAr:'ضغط أرضي بالدمبل',nameEn:'Dumbbell Floor Press',desc:'بديل أكثر أمانًا من ضغط البنش للأعمار الصغيرة. الأرضية تحدّ من مدى الحركة وتحمي مفصل الكتف من التمدد الزائد. يُركز على الصدر والترايسبس مع مشاركة الكتف الأمامي. التوقف على الأرض يلغي تأثير الارتداد ويُجبرك على توليد القوة من الصفر.',muscles:['الصدر (Pectoralis Major)','الترايسبس (Triceps)','الكتف الأمامي (Anterior Deltoid)','الجذع (ثبات)'],equipment:['دمبلان متوسطا الوزن'],sets:5,reps:'8–10',restSec:60,startPosition:'استلقِ على الأرض مع ثني الركبتين ووضع القدمين مسطحتين. أمسك دمبل في كل يد مع فرد الذراعين لأعلى فوق الصدر مباشرة. المرفقان بزاوية 45° عن الجسم.',steps:['أنزل الدمبلز ببطء (عدّ 3 ثوانٍ) حتى تلمس المرفقان الأرض بنعومة.','توقف لمدة ثانية واحدة مع إبقاء العضلات مشدودة — لا ترتاح على الأرض.','ادفع الدمبلز لأعلى بقوة وثبات مع زفير.','في أعلى الحركة، لا تُقفل المرفقين تمامًا.','حافظ على أسفل الظهر ملامسًا للأرض طوال الحركة.'],breathing:'شهيق أثناء إنزال الدمبلز — زفير أثناء الدفع لأعلى',tempo:'3-1-2-0 (3 نزول، 1 ثبات على الأرض، 2 صعود)',commonMistakes:['ارتداد المرفقين بقوة عن الأرض — أنزل بتحكم وتوقف برفق.','رفع الحوض والمؤخرة عن الأرض — اضغط أسفل الظهر للأسفل.','فتح المرفقين بزاوية 90° — حافظ على 45° لحماية الكتف.','استخدام أوزان ثقيلة جدًا تُفقدك السيطرة.'],warnings:['تأكد من ثبات الدمبلز في يدك — اقبض بإحكام.','لا ترمِ الدمبلز جانبًا بعد الانتهاء — أنزلها على صدرك أولاً ثم على الأرض.'],progression:'زد الوزن 1 كجم عند إتمام 4×10 بتحكم كامل. يمكن تجربة وقفة 2 ثانية أسفل.',regression:'استخدم دمبلز أخف أو نفذ ضغطًا بذراع واحدة بالتناوب.',rpe:'7-8',category:'strength-a'},
+
+'one-arm-db-row':{nameAr:'تجديف بذراع واحدة',nameEn:'One-Arm Dumbbell Row',desc:'تمرين أساسي لبناء قوة الظهر وتصحيح اختلالات القوة بين الجانبين. العمل بذراع واحدة يُحسّن الاتصال العصبي-العضلي ويُشغّل عضلات الثبات في الجذع. يستهدف اللاتس والروامبويد والترابيز الأوسط.',muscles:['الظهر العريضة (Latissimus Dorsi)','الروامبويد (Rhomboids)','الترابيز الأوسط','البايسبس (مساعد)','الساعد (قبضة)','الجذع (ثبات مقاومة الدوران)'],equipment:['دمبل واحد','مقعد أو سطح مستوٍ ثابت'],sets:4,reps:'8 لكل ذراع',restSec:60,startPosition:'ضع يدك وركبتك من نفس الجانب على المقعد. الرجل الأخرى مفرودة ومثبتة على الأرض. أمسك الدمبل باليد الحرة مع ترك الذراع معلقة عموديًا. الظهر مسطح والنظر لأسفل.',steps:['شد عضلات البطن لتثبيت الجذع من الدوران.','اسحب الدمبل بمسار مستقيم نحو الورك (وليس نحو الصدر).','ركّز على سحب المرفق للخلف وللأعلى — تخيّل أنك تسحب حبلاً.','اضغط لوح الكتف نحو العمود الفقري في أعلى الحركة وثبّت ثانية.','أنزل الدمبل ببطء (عدّ 3 ثوانٍ) مع تمديد الذراع كاملاً.','أكمل كل التكرارات لجانب واحد قبل الانتقال للآخر.'],breathing:'زفير أثناء السحب لأعلى — شهيق أثناء الإنزال',tempo:'2-1-3-0 (2 سحب، 1 ثبات أعلى، 3 نزول)',commonMistakes:['لف الجذع لرفع الوزن — ثبّت الوركين والكتفين بالتوازي.','السحب بالبايسبس فقط — ابدأ الحركة بلوح الكتف.','تقصير المدى — مدّ الذراع كاملاً أسفل واسحب حتى النهاية.','استخدام الزخم بالتأرجح — أبطئ واستخدم العضلة.'],warnings:[],progression:'زد الوزن 1 كجم أو أضف وقفة 2 ثانية أعلى. يمكن أداؤه واقفًا بانحناء لزيادة التحدي.',regression:'استخدم وزنًا أخف أو نفذ التمرين برباط مقاومة.',rpe:'7-8',category:'strength-a'},
+
+'db-rdl':{nameAr:'رفعة رومانية بالدمبل',nameEn:'DB Romanian Deadlift',desc:'تمرين محوري لتقوية السلسلة الخلفية بالكامل — الفخذ الخلفي والمؤخرة وأسفل الظهر. يُعلّم نمط الانحناء من الورك (Hip Hinge) وهو من أهم الأنماط الحركية الأساسية. يُحسّن المرونة الديناميكية للفخذ الخلفي ويقي من إصابات أوتار الركبة.',muscles:['الفخذ الخلفي (Hamstrings)','المؤخرة (Glutes)','أسفل الظهر (Erector Spinae)','الجذع العميق','الساعد (قبضة)'],equipment:['دمبلان'],sets:5,reps:'8–10',restSec:60,startPosition:'قف بقدمين متقاربتين (باتساع الوركين). أمسك دمبلاً في كل يد أمام الفخذين بقبضة عادية. الركبتان مثنيتان قليلاً (وتبقيان كذلك). الكتفان مشدودان للخلف والأسفل.',steps:['خذ شهيقًا عميقًا واشد البطن بقوة.','ادفع الوركين للخلف بعيدًا كأن شخصًا يسحبك من حزامك للخلف.','أنزل الدمبلز على طول مقدمة الساقين — حافظ عليهما قريبتين من الجسم.','استمر بالنزول حتى تشعر بشدّ واضح في الفخذ الخلفي (عادة عند مستوى نصف الساق).','توقف لحظة ثم اعصر المؤخرة بقوة لدفع الوركين للأمام والعودة للوقوف.','في أعلى الحركة، قف بشكل مستقيم تمامًا مع ضغط المؤخرة.'],breathing:'شهيق عميق أثناء النزول — زفير قوي أثناء الصعود',tempo:'3-1-2-1 (3 نزول، 1 ثبات أسفل، 2 صعود، 1 ضغط أعلى)',commonMistakes:['تقويس أسفل الظهر — حافظ على العمود الفقري محايدًا طوال الحركة.','ثني الركبتين كثيرًا وتحويله لسكوات — الحركة من الورك وليست من الركبة.','إبعاد الدمبلز عن الجسم — ابقِها ملاصقة للساق.','النزول عميقًا جدًا مع فقدان استقامة الظهر — أوقف النزول عند أول علامة تقوّس.'],warnings:['هذا التمرين يتطلب ظهرًا مستقيمًا تمامًا. إذا لم تستطع الحفاظ عليه، خفّف الوزن.','لا تُنافس في العمق — المدى الصحيح أهم من العمق.'],progression:'زد الوزن 1-2 كجم. يمكن تنفيذه على رجل واحدة (Single-Leg RDL) كتقدم متقدم.',regression:'نفذه بدون أوزان أو بعصا مكنسة على الظهر لتعلم النمط.',rpe:'7-8',category:'strength-a'},
+
+'assisted-pullup':{nameAr:'عقلة بمساعدة (رباط)',nameEn:'Band-Assisted Pull-up',desc:'ملك تمارين الظهر. العقلة تبني قوة السحب العمودي وتُشغّل عضلات الظهر والذراعين والجذع بشكل متكامل. استخدام الرباط المطاطي يُتيح أداء الحركة بمدى كامل مع تعويض جزء من وزن الجسم. الهدف هو التقدم تدريجيًا نحو عقلة بدون مساعدة.',muscles:['الظهر العريضة (Lats)','البايسبس (Biceps)','الترابيز السفلي','الساعد والقبضة','الجذع (ثبات)','العضلة المدورة الكبيرة (Teres Major)'],equipment:['بار عقلة ثابت','رباط مقاومة (حسب المستوى)'],sets:4,reps:'5–8',restSec:60,startPosition:'ثبّت الرباط على البار. ضع قدمًا أو ركبة في حلقة الرباط. أمسك البار بقبضة أوسع قليلاً من الكتفين (Overhand Grip). تعلّق بذراعين مفرودتين تمامًا مع شد لوحي الكتف للأسفل.',steps:['ابدأ بسحب لوحي الكتف للأسفل (Scapular Depression) كتفعيل أولي.','اسحب نفسك لأعلى بقيادة الصدر نحو البار — تخيّل أنك تسحب البار نحوك.','استمر حتى يتجاوز ذقنك مستوى البار.','ثبّت في الأعلى لثانية واحدة مع ضغط الظهر.','أنزل ببطء وتحكم (عدّ 3-4 ثوانٍ) حتى تعود لوضع التعلق الكامل.','لا تتأرجح — حافظ على جسم مشدود كقطعة واحدة.'],breathing:'زفير أثناء السحب لأعلى — شهيق أثناء النزول البطيء',tempo:'2-1-4-0 (2 سحب، 1 ثبات أعلى، 4 نزول بطيء)',commonMistakes:['التأرجح واستخدام الزخم — شد البطن والمؤخرة لتثبيت الجسم.','نصف مدى الحركة — أنزل حتى الفرد الكامل واصعد حتى الذقن فوق البار.','سحب بالذراعين فقط — ابدأ بلوحي الكتف ثم أضف الذراعين.','إمالة الرأس للأمام لتجاوز البار — ارفع الصدر لا الذقن.'],warnings:['استخدم رباط مقاومة مناسب — إذا لم تستطع 5 تكرارات، استخدم رباطًا أقوى.','لا تقفز للبار — استخدم صندوقًا أو درجة.'],progression:'انتقل لرباط أخف كل 2-3 أسابيع. الهدف النهائي: عقلة بدون رباط.',regression:'ابدأ بالسحب اللوحي (Scapular Pull-ups) أو النزول البطيء فقط (Negative Pull-ups).',rpe:'7-8',category:'strength-a'},
+
+'scapular-pullup':{nameAr:'سحب لوحي الكتف',nameEn:'Scapular Pull-up',desc:'تمرين تنشيطي وتقوية لعضلات ثبات لوح الكتف. يُعلّم التحكم بلوحي الكتف وهو أساس كل حركات السحب. يقوي الترابيز السفلي والعضلة المنشارية الأمامية، ويقي من إصابات الكتف.',muscles:['الترابيز السفلي (Lower Traps)','العضلة المنشارية (Serratus Anterior)','الروامبويد','الظهر العريضة (بداية التنشيط)'],equipment:['بار عقلة'],sets:4,reps:'10–12',restSec:60,startPosition:'تعلّق بالبار بقبضة عادية أوسع من الكتفين. الذراعان مفرودتان تمامًا والجسم مسترخٍ.',steps:['بدون ثني المرفقين إطلاقًا، اسحب لوحي الكتف للأسفل والخلف.','ستلاحظ ارتفاع جسمك 5-8 سم — هذا هو المدى المطلوب.','ثبّت في أعلى الحركة لمدة ثانيتين مع الضغط.','أرخِ لوحي الكتف ببطء للعودة لوضع التعلق.','حافظ على الذراعين مستقيمتين طوال الحركة.'],breathing:'زفير أثناء سحب اللوحين — شهيق أثناء الإرخاء',tempo:'2-2-2-0',commonMistakes:['ثني المرفقين وتحويله لعقلة صغيرة — ركّز على حركة لوحي الكتف فقط.','استخدام الزخم بالتأرجح.','عدم التثبيت في الأعلى.'],warnings:[],progression:'أضف ثبات 3-4 ثوانٍ أو استخدم وزنًا إضافيًا (حزام أوزان خفيف).',regression:'نفذه من وضع التعلق بقدمين على الأرض (ركبتان مثنيتان).',rpe:'7-8',category:'strength-a'},
+
+'dead-bug':{nameAr:'الحشرة الميتة',nameEn:'Dead Bug',desc:'من أفضل تمارين الجذع لأنه يُعلّم الثبات ضد التمديد (Anti-Extension). يُقوي عضلات البطن العميقة والمستقيمة بأمان تام على العمود الفقري. ممتاز لتعليم التنسيق بين الأطراف العلوية والسفلية.',muscles:['عضلات البطن المستقيمة (Rectus Abdominis)','عضلات البطن العميقة (Transverse Abdominis)','الورك (Psoas)','الجذع الكامل'],equipment:['لا شيء — وزن الجسم فقط'],sets:4,reps:'10 لكل جانب',restSec:60,startPosition:'استلقِ على ظهرك. ارفع الذراعين مفرودتين نحو السقف فوق الكتفين. ارفع الركبتين بزاوية 90° فوق الوركين. اضغط أسفل الظهر بقوة على الأرض — هذا هو مفتاح التمرين.',steps:['خذ شهيقًا واملأ البطن بالهواء.','مع الزفير، مُدّ ذراعك اليمنى للخلف فوق الرأس وفي نفس الوقت مُدّ رجلك اليسرى (المقابلة) للأمام.','أبطئ الحركة قدر الإمكان — عدّ 3 ثوانٍ لكل اتجاه.','أوقف الذراع والرجل قبل أن تلامسا الأرض بـ 5 سم.','أعد الذراع والرجل لوضع البداية ببطء.','كرر بالجانب الآخر (ذراع يسرى + رجل يمنى).','المفتاح: أسفل الظهر لا يرتفع عن الأرض أبدًا.'],breathing:'شهيق في وضع البداية — زفير طويل أثناء مدّ الأطراف',tempo:'3-0-3-1 (3 مدّ، 0 ثبات، 3 عودة، 1 توقف)',commonMistakes:['رفع أسفل الظهر عن الأرض — قصّر مدى الحركة إذا حدث ذلك.','السرعة المفرطة — هذا تمرين بطيء ومسيطر عليه.','حبس الأنفاس — استمر بالتنفس.','تحريك الأطراف من نفس الجانب — استخدم الذراع والرجل المتقابلتين دائمًا.'],warnings:[],progression:'أمسك دمبل خفيف في كل يد أو أضف رباط مقاومة حول القدمين.',regression:'مُدّ رجلاً واحدة فقط مع إبقاء الذراعين ثابتتين.',rpe:'7-8',category:'strength-a'},
+
+'pallof-press':{nameAr:'ضغط بالوف (مقاومة الدوران)',nameEn:'Pallof Press',desc:'تمرين جذع متقدم يُعلّم مقاومة الدوران (Anti-Rotation). يُقوي العضلات المائلة وعضلات الثبات العميقة بشكل وظيفي. مهم جدًا للرياضيين الذين يحتاجون ثبات الجذع أثناء حركات الالتفاف والتغيير.',muscles:['العضلات المائلة (Obliques)','عضلات البطن العميقة','المؤخرة (ثبات)','الكتف (ثبات)'],equipment:['رباط مقاومة مثبت بنقطة على مستوى الصدر'],sets:4,reps:'10 لكل جانب',restSec:60,startPosition:'قف جانبيًا بالنسبة لنقطة تثبيت الرباط. أمسك الرباط بكلتا اليدين عند منتصف الصدر. تراجع حتى يكون هناك توتر في الرباط. القدمان باتساع الكتفين.',steps:['شد عضلات البطن والمؤخرة بقوة.','ادفع اليدين للأمام ببطء حتى تمتد الذراعان بالكامل.','ستشعر بقوة الرباط تحاول لف جذعك — قاومها تمامًا.','ثبّت لمدة ثانيتين مع ذراعين مفرودتين.','أعد اليدين لصدرك ببطء.','لا تسمح لجسمك بالدوران أبدًا.'],breathing:'زفير أثناء الدفع للأمام — شهيق أثناء الإرجاع',tempo:'2-2-2-0',commonMistakes:['السماح للجسم بالدوران نحو الرباط — قاوم الحركة بالجذع.','ثني الذراعين أثناء الثبات.','استخدام رباط قوي جدًا يُفقدك السيطرة.'],warnings:['اختر مقاومة تستطيع التحكم بها. إذا دار جسمك، خفّف الرباط.'],progression:'زد مقاومة الرباط أو أضف ثبات 3-4 ثوانٍ.',regression:'أدّه من وضع نصف الركوع (ركبة واحدة على الأرض).',rpe:'7-8',category:'strength-a'},
+
+// ==================== SPEED & AGILITY ====================
+'wall-drive':{nameAr:'دفع الحائط (تنشيط سرعة)',nameEn:'Wall Drive',desc:'تمرين تقني يُعلّم ميكانيكا التسارع. يُركز على زاوية الجسم الصحيحة ورفع الركبة بقوة، وهي المهارات الأساسية للانطلاقة السريعة. يُنشط عضلات الورك والفخذ بشكل انفجاري.',muscles:['ثنيات الورك (Hip Flexors)','المؤخرة (Glutes)','الفخذ الأمامي','السمانة (Calves)'],equipment:['حائط ثابت'],sets:4,reps:'6 لكل رجل',restSec:40,startPosition:'قف مواجهًا الحائط بزاوية 45° تقريبًا مع وضع اليدين على الحائط بعرض الكتفين. الجسم كقطعة مستقيمة واحدة من الرأس إلى الكعب.',steps:['ارفع ركبة واحدة بقوة وسرعة نحو الصدر (وضع Sprint).','ثبّت الركبة المرفوعة لثانية — لاحظ: الفخذ أفقي والساق عمودية.','أنزل القدم بقوة وارفع الأخرى فورًا بنفس القوة.','حافظ على استقامة الجسم — لا تكسر خط الورك.','ركّز على "ضرب" الأرض بمقدمة القدم.','زد السرعة تدريجيًا مع الحفاظ على التقنية.'],breathing:'تنفس طبيعي وسريع — لا تحبس النفس',tempo:'انفجاري — أسرع ما يمكن مع تحكم',commonMistakes:['ميل الجذع بعيدًا عن الحائط — حافظ على زاوية 45°.','بطء رفع الركبة — الهدف هو السرعة والقوة.','الارتداد عن الكعب بدل مقدمة القدم.'],warnings:['تأكد من ثبات الحائط. لا تؤدّه على أسطح زلقة.'],progression:'أضف رباط مقاومة حول الكاحلين أو زد السرعة.',regression:'أبطئ الحركة وركّز على الوضع الصحيح لكل ركبة.',rpe:'8-9',category:'speed'},
+
+'a-skip':{nameAr:'خطوة القفز (A-Skip)',nameEn:'A-Skip Drill',desc:'تمرين تقني أساسي للعدائين يُعلّم نمط رفع الركبة والإيقاع الصحيح للجري. يُحسّن التنسيق بين الذراعين والأرجل ويُقوي ثنيات الورك. أساسي في الإحماء قبل أي حصة سرعة.',muscles:['ثنيات الورك','السمانة','الفخذ الأمامي','الجذع (ثبات ديناميكي)'],equipment:['مساحة 15-20 متر'],sets:4,reps:'20 متر ذهابًا',restSec:40,startPosition:'قف منتصبًا في بداية المسار. الذراعان مثنيتان بزاوية 90° جاهزتان للتأرجح.',steps:['اقفز خطوة قصيرة للأمام مع رفع ركبة واحدة عاليًا (حتى مستوى الورك).','في نفس اللحظة، أرجح الذراع المقابلة للأمام.','اهبط على مقدمة القدم (وليس الكعب).','كرر بالتناوب بإيقاع ثابت — رجل، رجل، رجل.','ركّز على "الارتفاع" وليس السرعة الأفقية.','حافظ على جذع منتصب ونظر للأمام.'],breathing:'تنفس إيقاعي طبيعي مع كل خطوة',tempo:'إيقاعي — ركّز على الارتفاع والتنسيق',commonMistakes:['الجري بدلاً من القفز الإيقاعي — أبطئ واقفز لأعلى.','عدم رفع الركبة بما يكفي.','استخدام الذراعين بشكل عشوائي — يمين مع يسار.'],warnings:['سطح مستوٍ وآمن مطلوب.'],progression:'أضف B-Skip (مع مدّ الساق للأمام) أو زد المسافة.',regression:'مشي مع رفع الركبة (High Knee March) ببطء.',rpe:'8-9',category:'speed'},
+
+'sprint-3m':{nameAr:'انطلاقة 3 أمتار',nameEn:'3m Sprint Start',desc:'تمرين انطلاقة قصيرة جدًا يُركز على أول خطوتين في السباق — المرحلة الأكثر أهمية في التسارع. يُعلّم زاوية الجسم المنخفضة والدفع القوي من الأرض. مناسب للمساحات المحدودة.',muscles:['الفخذ الأمامي (القوة الدافعة)','السمانة (Calves)','المؤخرة','ثنيات الورك'],equipment:['علامتان على الأرض بفارق 3 أمتار'],sets:5,reps:'انطلاقة واحدة لكل مجموعة',restSec:40,startPosition:'ضع قدمًا أمام الأخرى في وضع استعداد منخفض. الوزن على مقدمة القدم الأمامية. الجسم مائل للأمام بزاوية 45°. الذراعان جاهزتان للتأرجح.',steps:['عند الإشارة، ادفع بقوة من القدم الخلفية.','أبقِ الجسم منخفضًا ومائلاً للأمام في أول خطوة.','ارفع ركبة القدم الخلفية بقوة وسرعة للأمام.','اضرب الأرض بمقدمة القدم تحت مركز ثقلك.','أكمل 3 أمتار بأقصى تسارع ثم أبطئ تدريجيًا.','لا تنهض لوضع منتصب فورًا — تدرّج في رفع الجسم.'],breathing:'زفير قوي عند الانطلاقة — ثم تنفس طبيعي',tempo:'انفجاري 100% جهد',commonMistakes:['الوقوف منتصبًا فورًا بدل البقاء منخفضًا.','خطوة أولى طويلة جدًا — اجعلها قصيرة وسريعة.','بداية مرتفعة تُضيع زاوية التسارع.'],warnings:['المساحة 5 أمتار فقط. تحكم بالتوقف.','الإحماء الكامل إلزامي قبل الانطلاقات.'],progression:'أضف انطلاقة 5 أمتار أو انطلاقة من أوضاع مختلفة (جالسًا، مستلقيًا).',regression:'أبطئ لـ 80% جهد مع التركيز على التقنية.',rpe:'8-9',category:'speed'},
+
+'sprint-5m':{nameAr:'انطلاقة 5 أمتار',nameEn:'5m Sprint',desc:'تمديد لمرحلة التسارع. يُعلّم الانتقال من التسارع الأولي إلى الجري المنتصب تدريجيًا. يبني قوة انفجارية حقيقية.',muscles:['الفخذ الأمامي','المؤخرة','السمانة','الورك (التسارع)'],equipment:['مسار آمن 8+ أمتار'],sets:4,reps:'انطلاقة واحدة',restSec:40,startPosition:'وضع استعداد مشابه لانطلاقة 3م.',steps:['انطلق بأقصى سرعة من وضع الاستعداد.','في أول 3 أمتار: أبقِ الجسم منخفضًا وادفع بقوة.','في آخر 2 متر: ابدأ برفع الجسم تدريجيًا نحو الوضع المنتصب.','حافظ على تأرجح الذراعين بقوة (ذراع مقابل لرجل).','توقف بشكل مضبوط بعد تجاوز الخط — لا توقف مفاجئ.'],breathing:'زفير انفجاري أولي ثم تنفس سريع',tempo:'انفجاري 100%',commonMistakes:['بداية مرتفعة جدًا.','عدم استخدام الذراعين في التسارع.','توقف مفاجئ قد يُسبب إصابة.'],warnings:['تحت إشراف المدرب فقط. إحماء كامل إلزامي.','المساحة 10 أمتار كحد أدنى (5 جري + 5 تهدئة).'],progression:'أضف انطلاقات 10 أمتار أو انطلاقات مع تغيير اتجاه.',regression:'80% جهد مع التركيز على التقنية.',rpe:'8-9',category:'speed'},
+
+'agility-ladder':{nameAr:'سلم الرشاقة (أنماط متعددة)',nameEn:'Agility Ladder Drills',desc:'تمرين شامل لتطوير سرعة القدمين والتنسيق والرشاقة. يتضمن أنماطًا متعددة (iki-iki، جانبي، متقاطع) تُتحدى الجهاز العصبي وتُحسّن ردة الفعل. أساسي لأي رياضي.',muscles:['السمانة (Calves)','مقدمة القدم','الورك (تثبيت)','الجذع (ثبات ديناميكي)'],equipment:['سلم رشاقة (أو خطوط مرسومة على الأرض)'],sets:5,reps:'ذهاب وإياب لكل نمط',restSec:40,startPosition:'قف عند بداية السلم في وضع رياضي: ركبتان مثنيتان قليلاً، وزن على مقدمة القدمين، ذراعان جاهزتان.',steps:['النمط 1 (iki-iki): قدمان داخل كل مربع بالتتابع السريع.','النمط 2 (جانبي): تحرك جانبيًا بقدمين داخل كل مربع.','النمط 3 (داخل-خارج): قدم داخل، قدم خارج بالتبادل.','النمط 4 (متقاطع): اعبر القدمين فوق بعضهما بإيقاع.','ركّز على خفة القدم ودقة الوضع داخل المربعات.','ارفع الركبتين واستخدم الذراعين لتوليد السرعة.'],breathing:'تنفس سريع ومنتظم — لا تحبس النفس أبدًا',tempo:'أسرع ما يمكن مع دقة — السرعة + الدقة معًا',commonMistakes:['النظر للقدمين فقط — ارفع النظر للأمام واعتمد على الإحساس.','بطء الإيقاع — ابدأ بطيئًا ثم سرّع تدريجيًا.','القفز بدل الجري — حافظ على تلامس خفيف مع الأرض.','نسيان الذراعين — أرجحهما بإيقاع مع القدمين.'],warnings:['تأكد من ثبات السلم على الأرض لتجنب الانزلاق.'],progression:'زد السرعة أو أدخل أنماطًا أعقد (Ali Shuffle, Crossover).',regression:'أبطئ كل نمط وركّز على الدقة قبل السرعة.',rpe:'8-9',category:'speed'},
+
+'lateral-shuffle':{nameAr:'انزلاق جانبي سريع',nameEn:'Lateral Shuffle',desc:'تمرين تغيير اتجاه جانبي يُقوي عضلات الفخذ الداخلي والمؤخرة ويُحسّن التثبيت الجانبي. أساسي لكل رياضة تتطلب حركات جانبية سريعة.',muscles:['الفخذ الداخلي (Adductors)','المؤخرة الوسطى (Gluteus Medius)','الفخذ الأمامي','السمانة'],equipment:['مساحة 5 أمتار','علامتان (أقماع أو شريط)'],sets:4,reps:'15 ثانية لكل مجموعة',restSec:40,isTimed:true,timerSec:15,startPosition:'وضع رياضي منخفض: ركبتان مثنيتان بعمق، وركان للخلف، صدر مرفوع، وزن على مقدمة القدمين.',steps:['انزلق جانبيًا بسرعة بخطوات صغيرة ومتتالية.','لا تتقاطع قدماك أبدًا — حافظ على المسافة بينهما.','عند الوصول للعلامة، المس الأرض بيدك الخارجية.','غيّر الاتجاه بسرعة وانطلق للجانب الآخر.','أبقِ الوركين منخفضين طوال الحركة.','استخدم ذراعيك للتوازن والقوة.'],breathing:'تنفس سريع ومنتظم',tempo:'انفجاري مع تحكم — أسرع ما يمكن مع ثبات',commonMistakes:['الوقوف منتصبًا — أبقِ الوركين منخفضين.','تقاطع القدمين — خطوات جانبية فقط.','لمس الأرض بالأصابع فقط بدل راحة اليد.'],warnings:['سطح غير زلق ضروري. ارتدِ حذاءً رياضيًا مناسبًا.'],progression:'أضف تغيير اتجاه بزاوية 45° أو أضف رباط مقاومة.',regression:'أبطئ السرعة وأعلِ الوركين قليلاً.',rpe:'8-9',category:'speed'},
+
+'t-drill':{nameAr:'تمرين T للرشاقة',nameEn:'T-Drill',desc:'اختبار وتمرين رشاقة كلاسيكي يجمع بين الانطلاقة الأمامية والحركة الجانبية والرجوع للخلف. يُقيّم القدرة على تغيير الاتجاه بسرعة ويُطور الرشاقة الشاملة.',muscles:['الفخذ الأمامي والخلفي','المؤخرة','السمانة','الجذع (ثبات ديناميكي)'],equipment:['4 أقماع مرتبة على شكل حرف T','المسافات: 5م للأمام، 2.5م لكل جانب'],sets:4,reps:'تكرار واحد (ذهاب كامل)',restSec:40,startPosition:'قف عند القمع الأول في وضع استعداد.',steps:['انطلق للأمام بأقصى سرعة حتى القمع الأوسط (5م).','المس القمع الأوسط بيدك.','انزلق جانبيًا لليسار حتى القمع الجانبي (2.5م) — المسه.','انزلق جانبيًا لليمين حتى القمع الأبعد (5م) — المسه.','انزلق للعودة للقمع الأوسط — المسه.','ارجع للخلف بالجري العكسي حتى نقطة البداية.'],breathing:'تنفس سريع ومتواصل',tempo:'انفجاري 100% — أسرع وقت ممكن',commonMistakes:['تقاطع القدمين أثناء الانزلاق الجانبي.','نسيان لمس الأقماع.','فقدان التوازن عند تغيير الاتجاه.'],warnings:['إحماء كامل قبل التنفيذ. سطح مستوٍ وآمن.'],progression:'سجّل الوقت وحاول تحسينه. أضف تكرارات.',regression:'أبطئ لـ 70% وركّز على التقنية.',rpe:'8-9',category:'speed'},
+
+'low-hurdles':{nameAr:'حواجز منخفضة (تخطي)',nameEn:'Low Hurdle Step-overs',desc:'تمرين لتطوير مرونة الورك وتنسيق الحركة. التخطي فوق حواجز منخفضة يُحسّن مدى حركة الورك ويُقوي عضلات الثبات.',muscles:['ثنيات الورك','المؤخرة (تثبيت)','الفخذ الداخلي','الجذع'],equipment:['4-6 حواجز منخفضة (15-20 سم)','مرتبة بمسافة 60-80 سم بينها'],sets:4,reps:'ذهاب وإياب',restSec:40,startPosition:'قف أمام أول حاجز في وضع منتصب.',steps:['ارفع ركبة واحدة عاليًا وافتحها للخارج.','تخطّ الحاجز بقيادة الركبة (وليس القدم).','ضع القدم بثبات على الجانب الآخر.','ارفع الرجل الأخرى بنفس الطريقة.','تقدم للحاجز التالي بخطوة واحدة بينهما.','حافظ على وضع منتصب وتوازن ثابت.'],breathing:'تنفس طبيعي ومنتظم',tempo:'متحكم — ركّز على المرونة والتوازن',commonMistakes:['القفز فوق الحاجز بدل تخطيه — ارفع الركبة.','لمس الحاجز — ارفع القدم بما يكفي.','استعجال الخطوات — أبطئ وركّز.'],warnings:['ارتفاع الحاجز يناسب قدرتك. ابدأ منخفضًا.'],progression:'ارفع الحواجز تدريجيًا أو أضف تخطيًا جانبيًا.',regression:'استخدم خطوطًا على الأرض بدل الحواجز.',rpe:'8-9',category:'speed'},
+
+'single-leg-balance':{nameAr:'توازن على قدم واحدة',nameEn:'Single Leg Balance Hold',desc:'تمرين ثبات أساسي يُقوي عضلات الكاحل والجذع ويُحسّن الحس الحركي (Proprioception). مهم لمنع إصابات الكاحل والركبة.',muscles:['عضلات الكاحل','المؤخرة الوسطى','الجذع','القدم (عضلات داخلية)'],equipment:['لا شيء'],sets:4,reps:'25 ثانية لكل قدم',restSec:40,isTimed:true,timerSec:25,startPosition:'قف على قدم واحدة مع رفع القدم الأخرى عن الأرض 10 سم.',steps:['ثبّت نظرك على نقطة أمامك على مستوى العين.','شد عضلات البطن والمؤخرة قليلاً.','حافظ على التوازن بدون تحريك القدم الثابتة.','إذا تمايلت، اعتمد على عضلات القدم والكاحل لتصحيح الوضع.','حافظ على التوازن المدة المطلوبة ثم بدّل القدم.'],breathing:'تنفس هادئ ومنتظم',tempo:'ثبات — مدة زمنية',commonMistakes:['تثبيت النظر على الأرض — انظر للأمام.','تصلب الجسم بالكامل — ابقِ الركبة مثنية قليلاً.','لمس الأرض بالقدم المرفوعة — ارفعها أعلى.'],warnings:[],progression:'أغمض عينيك أو قف على وسادة ناعمة.',regression:'ثبّت إصبعًا على حائط للمساعدة.',rpe:'8-9',category:'speed'},
+
+'ankle-hops':{nameAr:'قفزات الكاحل السريعة',nameEn:'Ankle Hops (Pogo Jumps)',desc:'تمرين بليومتري خفيف يُقوي وتر أخيل والسمانة ويُعلّم الارتداد السريع عن الأرض. يُحسّن الارتجاعية المرنة (Elastic Rebound) وهو أساس القفز والجري السريع.',muscles:['السمانة (Gastrocnemius + Soleus)','وتر أخيل','مقدمة القدم'],equipment:['لا شيء'],sets:4,reps:'15 قفزة',restSec:40,startPosition:'قف منتصبًا مع قدمين متقاربتين. الذراعان على الجانبين.',steps:['اقفز لأعلى باستخدام الكاحلين فقط — لا تثني الركبتين.','تخيّل أن الأرض ساخنة وتريد أقل وقت تلامس ممكن.','اهبط وارتد فورًا — الحركة كلها من الكاحل.','حافظ على ساقين شبه مستقيمتين.','استخدم الذراعين للمساعدة في الارتفاع.','حافظ على إيقاع سريع ومنتظم.'],breathing:'تنفس خفيف وسريع',tempo:'سريع جدًا — أقل زمن تلامس ممكن',commonMistakes:['ثني الركبتين كثيرًا — الحركة من الكاحل فقط.','قفزات بطيئة — ارتد بأسرع ما يمكن.','هبوط على الكعب — ابقِ على مقدمة القدم.'],warnings:['ابدأ بـ 10 قفزات وزد تدريجيًا. توقف عند ألم الكاحل أو وتر أخيل.'],progression:'أضف وزنًا خفيفًا (سترة أوزان) أو اقفز على قدم واحدة.',regression:'قلّل عدد القفزات أو اقفز بارتفاع أقل.',rpe:'8-9',category:'speed'},
+
+// ==================== ENDURANCE ====================
+'treadmill':{nameAr:'مشاية كهربائية (هرولة متدرجة)',nameEn:'Treadmill Walk-to-Jog',desc:'تمرين تحمل قلبي وعائي متدرج. يبدأ بمشي سريع ثم يتصاعد للهرولة ثم يتباطأ. يبني القاعدة الهوائية ويُحسّن كفاءة القلب والرئتين.',muscles:['القلب والرئتان','الفخذ الأمامي والخلفي','السمانة','المؤخرة'],equipment:['مشاية كهربائية'],sets:1,reps:'18 دقيقة إجمالية',restSec:20,isTimed:true,timerSec:1080,startPosition:'قف على المشاية مع إمساك المقابض الجانبية. شغّل المشاية على سرعة منخفضة.',steps:['الدقائق 1-3: مشي سريع (5-6 كم/س) للإحماء.','الدقائق 3-5: ارفع السرعة تدريجيًا للهرولة الخفيفة (7-8 كم/س).','الدقائق 5-12: حافظ على هرولة ثابتة بمعدل قلب 130-150 نبضة/د.','الدقائق 12-14: ارفع السرعة قليلاً (8-9 كم/س) أو ارفع الميل 2%.','الدقائق 14-16: عُد للهرولة المريحة.','الدقائق 16-18: أبطئ تدريجيًا للمشي ثم التوقف.'],breathing:'تنفس من الأنف والفم — إيقاعي (شهيق خطوتين، زفير خطوتين)',tempo:'ثابت — حافظ على إيقاع مريح يمكنك الكلام معه',commonMistakes:['البدء بسرعة عالية — تدرّج دائمًا.','إمساك المقابض أثناء الجري — اتركها وأرجح ذراعيك.','سرعة عالية جدًا تمنعك من التنفس — يجب أن تستطيع الكلام.'],warnings:['استخدم حزام الأمان دائمًا.','إذا شعرت بدوخة أو ضيق تنفس شديد، أبطئ فورًا.'],progression:'ارفع المدة 2 دقيقة كل أسبوعين أو زد السرعة 0.5 كم/س.',regression:'ابقِ على مشي سريع فقط مع رفع الميل.',rpe:'7',category:'endurance'},
+
+'stationary-bike':{nameAr:'عجلة ثابتة (تدريب متقطع)',nameEn:'Stationary Bike Intervals',desc:'تمرين تحمل منخفض التأثير على المفاصل. العجلة الثابتة ممتازة للبناء الهوائي بدون ضغط على الركبتين والكاحلين. التدريب المتقطع يرفع الكفاءة بشكل أسرع.',muscles:['الفخذ الأمامي','الفخذ الخلفي','المؤخرة','السمانة','القلب والرئتان'],equipment:['عجلة ثابتة'],sets:1,reps:'15 دقيقة',restSec:20,isTimed:true,timerSec:900,startPosition:'اضبط ارتفاع المقعد: عند الوقوف بجانب العجلة، المقعد عند مستوى الورك. اجلس وتأكد من أن الركبة مثنية قليلاً في أسفل الدورة.',steps:['الدقائق 1-3: تبديل خفيف (60 لفة/د) مقاومة 2/10.','الدقائق 3-5: ارفع المقاومة لـ 4/10 وحافظ على 65-70 لفة/د.','الدقائق 5-12: تناوب كل دقيقة بين جهد عالٍ (30 ث) ومتوسط (30 ث).','الدقائق 12-14: مقاومة ثابتة متوسطة 5/10 بإيقاع 65 لفة/د.','الدقائق 14-15: تهدئة — مقاومة خفيفة وتبديل بطيء.'],breathing:'تنفس منتظم — زد العمق مع زيادة الجهد',tempo:'متغير — بين 60-80 لفة/دقيقة حسب الفترة',commonMistakes:['مقاومة عالية جدًا تُبطئ التبديل — حافظ على 60+ لفة/د.','مقعد مرتفع أو منخفض جدًا يُؤلم الركبة.','الانحناء على المقود — ابقِ الظهر مستقيمًا.'],warnings:['اضبط المقعد بشكل صحيح لتجنب ألم الركبة.'],progression:'ارفع المقاومة تدريجيًا أو زد فترات الجهد العالي.',regression:'ألغِ الفترات المتقطعة واجعله تبديلاً ثابتًا مريحًا.',rpe:'7',category:'endurance'},
+
+'jump-rope':{nameAr:'نط الحبل (فترات)',nameEn:'Jump Rope Intervals',desc:'تمرين تحمل شامل يُحسّن التنسيق وسرعة القدمين واللياقة القلبية. النط بفترات متقطعة يبني القدرة على التحمل مع الحفاظ على التقنية.',muscles:['السمانة (عضلة أولية)','الكتفان والساعدان (تدوير الحبل)','الجذع (ثبات)','القلب والرئتان'],equipment:['حبل نط بطول مناسب (عند الوقوف عليه، المقابض عند مستوى الإبط)'],sets:1,reps:'6 دقائق: 40 ث نط + 20 ث راحة × 6 جولات',restSec:20,isTimed:true,timerSec:360,startPosition:'أمسك مقبضي الحبل بإحكام. الحبل خلفك على الأرض. المرفقان ملاصقان للجسم. النظر للأمام.',steps:['ابدأ بتدوير الحبل بالرسغين فقط (وليس الذراعين بالكامل).','اقفز بارتفاع 2-3 سم فقط عن الأرض — أقل قفز ممكن.','اهبط على مقدمة القدم (مشط القدم) — لا الكعب أبدًا.','حافظ على إيقاع ثابت ومنتظم (120-140 قفزة/دقيقة).','عند التعثر، توقف لحظة ثم أعد الحبل خلفك وابدأ مجددًا.','في فترات الراحة (20 ث)، امشِ في مكانك — لا تجلس.'],breathing:'تنفس خفيف ومنتظم من الأنف والفم',tempo:'إيقاعي ثابت — ركّز على الاتساق',commonMistakes:['قفز عالٍ — اجعله بالكاد فوق الحبل.','تحريك الذراعين بالكامل بدل الرسغ — أبقِ المرفقين ثابتين.','الهبوط على الكعبين — مقدمة القدم فقط.','النظر للقدمين — انظر للأمام.'],warnings:['توقف فورًا إذا شعرت بألم في الكاحل أو الركبة.','سطح مستوٍ ومرن (ليس خرسانة صلبة).'],progression:'ارفع مدة النط لـ 50 ث أو أدخل أنماطًا (قدم واحدة، متقاطع).',regression:'40 ث نط + 30 ث راحة أو قفز بدون حبل.',rpe:'7',category:'endurance'},
+
+'endurance-circuit-squat':{nameAr:'سكوات وزن الجسم (دائرة تحمل)',nameEn:'Bodyweight Squat (Endurance Circuit)',desc:'سكوات بوزن الجسم بتكرارات عالية كجزء من دائرة التحمل العضلي. يبني قدرة العضلات على تحمل الجهد المتكرر.',muscles:['الفخذ الأمامي','المؤخرة','الفخذ الخلفي (مساعد)'],equipment:['لا شيء'],sets:4,reps:'15',restSec:20,startPosition:'قف باتساع الكتفين أو أوسع. الذراعان ممتدتان أمامك أو متشابكتان خلف الرأس.',steps:['انزل بسرعة معتدلة لوضع السكوات الكامل.','حافظ على الصدر مرفوعًا والظهر مستقيمًا.','ادفع من الكعبين للعودة بقوة.','كرر بإيقاع ثابت ومنتظم بدون توقف.','تنفس بانتظام مع كل تكرار.'],breathing:'شهيق أثناء النزول — زفير أثناء الصعود',tempo:'2-0-1-0 (سريع ومنتظم)',commonMistakes:['سرعة مفرطة تُضيع التقنية.','عدم النزول عميقًا بما يكفي.','انهيار الركبتين.'],warnings:[],progression:'أضف نبضة (Pulse) أسفل أو أمسك دمبلاً خفيفًا.',regression:'قلّل التكرارات لـ 10 أو استخدم كرسيًا كمرجع.',rpe:'7',category:'endurance'},
+
+'pushups':{nameAr:'تمرين الضغط',nameEn:'Push-ups',desc:'تمرين شامل للجزء العلوي يبني قوة الصدر والترايسبس والكتف مع تنشيط الجذع كامل. أساسي في أي برنامج تدريبي ولا يحتاج أي أدوات.',muscles:['الصدر (Pectoralis)','الترايسبس (Triceps)','الكتف الأمامي (Anterior Deltoid)','الجذع (Stabilizer)','العضلة المنشارية (Serratus Anterior)'],equipment:['لا شيء'],sets:4,reps:'10–12',restSec:20,startPosition:'وضع اللوح (Plank): يدان أوسع قليلاً من الكتفين، أصابع اليدين للأمام، الجسم مستقيم كالخشبة من الرأس للكعب.',steps:['شد البطن والمؤخرة لتثبيت الجسم كقطعة واحدة.','أنزل الجسم ببطء (عدّ 3 ثوانٍ) بثني المرفقين بزاوية 45° عن الجسم.','استمر حتى يقترب الصدر 5 سم من الأرض.','ادفع بقوة للعودة مع الحفاظ على استقامة الجسم.','لا تُقفل المرفقين تمامًا في الأعلى.','حافظ على الرأس محايدًا — لا ترفعه أو تُنزله.'],breathing:'شهيق أثناء النزول — زفير أثناء الدفع لأعلى',tempo:'3-0-2-0',commonMistakes:['هبوط الوسط (Sagging) — شد البطن والمؤخرة.','رفع المؤخرة عاليًا — حافظ على خط مستقيم.','عدم اكتمال المدى — أنزل حتى النهاية.','فتح المرفقين بزاوية 90° — اجعلهما بزاوية 45°.'],warnings:['إذا لم تستطع 10 ضغطات صحيحة، استخدم الركبتين.'],progression:'أبطئ النزول لـ 5 ثوانٍ أو ارفع القدمين على صندوق (Decline).',regression:'ضغط من الركبتين أو ضغط مائل على مقعد (Incline).',rpe:'7',category:'endurance'},
+
+'step-ups':{nameAr:'صعود الدرجة بالدمبل',nameEn:'Step-ups',desc:'تمرين أحادي الرجل يبني قوة الفخذ والمؤخرة ويُحسّن التوازن الوظيفي. ممتاز لتصحيح اختلالات القوة بين الرجلين.',muscles:['الفخذ الأمامي (Quadriceps)','المؤخرة (Glutes)','الفخذ الخلفي (مساعد)','الجذع (ثبات)'],equipment:['صندوق أو درجة ثابتة (ارتفاع 30-40 سم)','دمبلان خفيفان (اختياري)'],sets:4,reps:'10 لكل رجل',restSec:20,startPosition:'قف أمام الصندوق. أمسك دمبلاً في كل يد (أو بدون). الصدر مرفوع والنظر للأمام.',steps:['ضع قدمك اليمنى كاملة على الصندوق (وليس فقط مقدمتها).','ادفع من كعب القدم اليمنى (على الصندوق) لرفع جسمك بالكامل.','لا تدفع من القدم الخلفية (على الأرض) — كل القوة من الرجل العاملة.','في الأعلى، قف منتصبًا مع ضغط المؤخرة.','أنزل القدم الخلفية ببطء وتحكم للأرض.','أكمل كل التكرارات لرجل واحدة ثم بدّل.'],breathing:'زفير أثناء الصعود — شهيق أثناء النزول',tempo:'2-1-3-0 (2 صعود، 1 ثبات، 3 نزول بطيء)',commonMistakes:['الدفع من القدم الخلفية — كل الحمل على الرجل العاملة.','وضع نصف القدم فقط على الصندوق — ضعها كاملة.','الميل للأمام — ابقِ الصدر مرفوعًا.'],warnings:['تأكد من ثبات الصندوق/الدرجة. لا تستخدم كرسيًا بعجلات.'],progression:'زد ارتفاع الصندوق أو أضف/زد الدمبلز.',regression:'استخدم درجة أقل ارتفاعًا بدون أوزان.',rpe:'7',category:'endurance'},
+
+'bird-dog':{nameAr:'الكلب الطائر',nameEn:'Bird Dog',desc:'تمرين جذع أساسي يبني الثبات ضد التمديد والدوران معًا. يُقوي أسفل الظهر والمؤخرة والبطن العميق بأمان تام.',muscles:['أسفل الظهر (Erector Spinae)','المؤخرة (Glutes)','عضلات البطن العميقة','الكتف (ثبات)'],equipment:['لا شيء'],sets:4,reps:'10 لكل جانب',restSec:20,startPosition:'على أربع: اليدان تحت الكتفين والركبتان تحت الوركين. الظهر مسطح كالطاولة.',steps:['شد البطن واجعل الظهر مسطحًا تمامًا.','مُدّ ذراعك اليمنى أمامك ورجلك اليسرى (المقابلة) خلفك في نفس الوقت.','مُدّ حتى يصبح الذراع والرجل والجذع على خط مستقيم واحد.','ثبّت في أعلى الحركة لمدة ثانيتين.','أعد الذراع والرجل ببطء — يمكنك لمس المرفق بالركبة أسفل الجسم.','كرر بالجانب الآخر.'],breathing:'زفير أثناء المدّ — شهيق أثناء العودة',tempo:'2-2-2-1',commonMistakes:['تقويس أسفل الظهر — شد البطن لمنعه.','السرعة المفرطة — أبطئ واشعر بالعضلات.','رفع الذراع والرجل أعلى من مستوى الظهر.'],warnings:[],progression:'أضف ثبات 4 ثوانٍ أو أمسك دمبلاً خفيفًا في يد المدّ.',regression:'مُدّ ذراعًا فقط أو رجلاً فقط بالتناوب.',rpe:'7',category:'endurance'},
+
+'mountain-climbers':{nameAr:'متسلق الجبال',nameEn:'Mountain Climbers',desc:'تمرين ديناميكي يجمع بين تقوية الجذع وتمرين القلب. يُحاكي حركة الجري من وضع اللوح ويُنشط كل عضلات الجسم بشكل متكامل.',muscles:['الجذع (Core) — الأساسي','ثنيات الورك (Hip Flexors)','الكتف (ثبات)','الفخذ الأمامي','القلب والرئتان'],equipment:['لا شيء'],sets:4,reps:'20 تكرار (10 لكل رجل)',restSec:20,startPosition:'وضع لوح عالٍ (High Plank): يدان تحت الكتفين مباشرة، جسم مستقيم.',steps:['من وضع اللوح، اسحب ركبتك اليمنى بقوة نحو صدرك.','أعدها لوضع البداية واسحب اليسرى فورًا.','بدّل بين الركبتين بإيقاع سريع ومنتظم.','حافظ على الوركين في مستوى الكتفين — لا ترفعهما.','اضغط اليدين بقوة على الأرض لتثبيت الجزء العلوي.','حافظ على النظر للأرض أمام يديك بقليل.'],breathing:'تنفس سريع ومنتظم — لا تحبس النفس',tempo:'سريع ومسيطر — إيقاع ثابت',commonMistakes:['رفع المؤخرة عاليًا — أبقِ الجسم مسطحًا.','ارتداد الوركين — حافظ على ثبات الحوض.','عدم سحب الركبة بما يكفي — اسحبها حتى أسفل الصدر.'],warnings:['توقف إذا شعرت بألم في الكتف أو الرسغ.'],progression:'زد السرعة أو أضف انزلاقًا جانبيًا (Cross-body Mountain Climbers).',regression:'أبطئ الحركة أو أدّها من وضع مائل (يدان على مقعد).',rpe:'7',category:'endurance'},
+
+'modified-burpee':{nameAr:'بيربي معدّل (بدون قفز)',nameEn:'Modified Burpee (No Jump)',desc:'نسخة آمنة ومعدلة من البيربي تُناسب الأعمار الصغيرة. تجمع بين السكوات ووضع اللوح والوقوف بحركة متواصلة. تبني اللياقة الشاملة والتنسيق.',muscles:['الجسم بالكامل: الفخذ، الصدر، الكتف، الجذع، القلب'],equipment:['لا شيء'],sets:4,reps:'8 تكرارات',restSec:20,startPosition:'قف منتصبًا بقدمين باتساع الكتفين.',steps:['انزل لوضع السكوات العميق وضع يديك على الأرض أمام قدميك.','مُدّ رجليك للخلف بخطوة أو قفزة خفيفة لوضع اللوح.','نفّذ ضغطة واحدة (من الركبتين مسموح).','اسحب رجليك للأمام لوضع السكوات مرة أخرى.','قف منتصبًا مع مدّ الذراعين فوق الرأس.','لا قفز في الأعلى — فقط وقوف مع مدّ الذراعين.'],breathing:'شهيق في السكوات — زفير في الضغطة — شهيق في السحب — زفير في الوقوف',tempo:'متحكم — ركّز على كل مرحلة بشكل صحيح',commonMistakes:['استعجال المراحل — خذ وقتك في كل وضع.','عدم أداء الضغطة بشكل صحيح.','فقدان استقامة الجسم في وضع اللوح.'],warnings:['هذا التمرين معدّل بدون قفز لحماية المفاصل. لا تُضف القفز.'],progression:'أضف ضغطتين بدل واحدة أو زد السرعة.',regression:'ألغِ الضغطة أو مدّ رجلاً واحدة بالتناوب.',rpe:'7',category:'endurance'},
+
+// ==================== STRENGTH B (POWER) ====================
+'squat-jump':{nameAr:'قفزة السكوات',nameEn:'Squat Jump',desc:'تمرين بليومتري أساسي يبني القدرة الانفجارية للأرجل. يُعلّم توليد القوة السريعة والهبوط الآمن. أساسي لأي رياضي يحتاج قفزًا أو تسارعًا.',muscles:['الفخذ الأمامي (Quadriceps)','المؤخرة (Glutes)','السمانة (Calves)','الجذع'],equipment:['لا شيء — وزن الجسم فقط'],sets:4,reps:'5',restSec:60,startPosition:'قف باتساع الكتفين. الذراعان على الجانبين جاهزتان للتأرجح.',steps:['أنزل لوضع ربع سكوات بسرعة معتدلة مع تأرجح الذراعين للخلف.','اقفز بأقصى قوة لأعلى مع تأرجح الذراعين بقوة للأمام وللأعلى.','مُدّ جسمك بالكامل في الهواء — ركبتان، ورك، كاحلان مفرودة.','اهبط بنعومة على مقدمة القدم أولاً ثم الكعب.','اثنِ الركبتين والوركين لامتصاص الصدمة — "اهبط كالقطة".','قف بالكامل وثبّت قبل القفزة التالية — لا ارتداد فوري.'],breathing:'شهيق أثناء النزول — زفير قوي أثناء القفز',tempo:'انفجاري — أسرع قفز ممكن مع هبوط مسيطر',commonMistakes:['هبوط صلب بركبتين مفرودتين — اثنِ الركبتين والورك.','ركبتان منهارتان للداخل عند الهبوط — ادفعهما للخارج.','القفز فورًا بدون ثبات — توقف وثبّت بين كل قفزة.','استخدام ذراعين ثابتتين — أرجحهما بقوة.'],warnings:['5 تكرارات فقط. الهبوط المضبوط أهم من ارتفاع القفز.','إشراف المدرب مطلوب. توقف عند أي ألم في الركبة.'],progression:'أضف حمل خفيف (دمبلز صغيرة) أو اقفز على صندوق (Box Jump).',regression:'استبدله بسكوات بوقفة طويلة أسفل (Pause Squat).',rpe:'8',category:'strength-b'},
+
+'broad-jump':{nameAr:'قفزة أمامية عريضة',nameEn:'Standing Broad Jump',desc:'تمرين بليومتري أفقي يبني القوة الانفجارية في الاتجاه الأمامي. يُطور قدرة الورك والمؤخرة على إنتاج قوة أفقية — أساسي للتسارع والسرعة.',muscles:['المؤخرة (Glutes)','الفخذ الأمامي','السمانة','الورك (Hip Extensors)','الجذع'],equipment:['مساحة مفتوحة آمنة (3-4 أمتار)'],sets:4,reps:'4',restSec:60,startPosition:'قف مع قدمين باتساع الكتفين عند خط البداية. الذراعان على الجانبين.',steps:['أرجح الذراعين للخلف مع ثني الركبتين والورك (وضع تحميل).','اقفز بقوة للأمام وللأعلى مع تأرجح الذراعين بقوة للأمام.','مُدّ الورك والركبتين والكاحلين بالكامل في لحظة الإقلاع.','في الهواء، اسحب الركبتين نحو الصدر.','اهبط بنعومة بكلا القدمين معًا على مقدمة القدم أولاً.','اثنِ الركبتين والورك لامتصاص الصدمة. ثبّت.'],breathing:'شهيق أثناء التحميل — زفير انفجاري أثناء القفز',tempo:'انفجاري',commonMistakes:['هبوط على الكعبين — اهبط على مقدمة القدم.','عدم استخدام الذراعين — أرجحهما بقوة.','الهبوط مع تعثّر — ثبّت الوضع بعد الهبوط.'],warnings:['مساحة كافية مطلوبة (4م على الأقل). سطح مستوٍ وغير زلق.','4 قفزات فقط — الجودة أهم من الكمية.'],progression:'سجّل المسافة وحاول تحسينها. أضف حواجز صغيرة للقفز فوقها.',regression:'قفز أقصر مع التركيز على تقنية الهبوط.',rpe:'8',category:'strength-b'},
+
+'db-reverse-lunge':{nameAr:'طعنة خلفية بالدمبل',nameEn:'DB Reverse Lunge',desc:'تمرين أحادي الرجل يبني قوة الفخذ والمؤخرة مع تحسين التوازن. الطعنة الخلفية أكثر أمانًا من الأمامية على الركبة لأنها تُقلل الضغط على مفصل الركبة الأمامي.',muscles:['الفخذ الأمامي (Quadriceps)','المؤخرة (Glutes)','الفخذ الخلفي (مساعد)','الجذع (ثبات)','الورك (ثبات جانبي)'],equipment:['دمبلان'],sets:4,reps:'8 لكل رجل',restSec:60,startPosition:'قف منتصبًا بدمبل في كل يد على الجانبين. الذراعان مفرودتان. القدمان متقاربتان.',steps:['خذ شهيقًا واخطِ بقدم واحدة خطوة واسعة للخلف.','أنزل الركبة الخلفية ببطء (عدّ 3 ثوانٍ) نحو الأرض.','توقف عندما تكون الركبة الخلفية 5 سم فوق الأرض.','الركبة الأمامية مثنية بزاوية 90° ولا تتجاوز أصابع القدم.','ادفع من كعب القدم الأمامية بقوة للعودة لوضع البداية.','ثبّت في الوقوف ثم كرر بنفس الرجل أو بدّل.'],breathing:'شهيق أثناء النزول — زفير أثناء الصعود',tempo:'3-1-2-1 (3 نزول، 1 ثبات أسفل، 2 صعود، 1 ثبات أعلى)',commonMistakes:['خطوة قصيرة جدًا — اخطِ واسعًا بما يكفي لزاوية 90°.','ميل الجذع للأمام — ابقِ الصدر مرفوعًا.','تقاطع القدمين (خطوة على خط واحد) — حافظ على عرض الوركين.','ارتداد الركبة عن الأرض — أوقف فوق الأرض بقليل.'],warnings:['ابدأ بأوزان خفيفة حتى تُتقن التوازن.'],progression:'زد الوزن أو أضف عجز (Deficit) بالوقوف على درجة.',regression:'بدون أوزان مع إمساك حائط للتوازن.',rpe:'8',category:'strength-b'},
+
+'db-shoulder-press':{nameAr:'ضغط كتف بالدمبل (واقفًا)',nameEn:'Standing DB Shoulder Press',desc:'تمرين أساسي لبناء قوة الكتف والضغط العلوي. الوقوف يُشغّل الجذع كمُثبّت ويبني قوة وظيفية حقيقية. يُقوي الكتف الأمامي والأوسط والترايسبس.',muscles:['الكتف الأمامي (Anterior Deltoid)','الكتف الأوسط (Lateral Deltoid)','الترايسبس (Triceps)','الترابيز العلوي','الجذع (ثبات وقوفًا)'],equipment:['دمبلان'],sets:4,reps:'8–10',restSec:60,startPosition:'قف باتساع الكتفين. أمسك دمبلاً في كل يد عند مستوى الكتف. راحتا اليدين للأمام. المرفقان تحت الدمبلز مباشرة.',steps:['شد البطن والمؤخرة لتثبيت الجذع.','ادفع الدمبلز لأعلى بمسار مائل قليلاً فوق الرأس.','فرّد الذراعين في الأعلى بدون قفل المرفقين.','في الأعلى، الدمبلز فوق الكتفين (أو أقرب قليلاً لبعضهما).','أنزل ببطء (عدّ 3 ثوانٍ) لوضع البداية عند مستوى الكتف.','لا تقوّس الظهر أبدًا — إذا حدث ذلك، خفّف الوزن.'],breathing:'زفير أثناء الدفع لأعلى — شهيق أثناء الإنزال',tempo:'2-0-3-0',commonMistakes:['تقويس أسفل الظهر — شد البطن والمؤخرة.','استخدام أرجل للدفع (Push Press بدل Strict Press) — ابقِ الركبتين ثابتتين.','نصف مدى الحركة — أنزل حتى مستوى الكتف.','رمي الوزن بدل الضغط المسيطر — تحكم كامل.'],warnings:['لا ترمِ الأوزان. تحكم كامل في كل مرحلة.','إذا لم تستطع الحفاظ على استقامة الظهر، أدّه جالسًا.'],progression:'زد الوزن 1 كجم أو أبطئ الإنزال لـ 4 ثوانٍ.',regression:'أدّه جالسًا على مقعد بمسند ظهر.',rpe:'8',category:'strength-b'},
+
+'band-pull-apart':{nameAr:'شد الرباط للخارج',nameEn:'Band Pull-Apart',desc:'تمرين تكميلي مهم لصحة الكتف وتقوية أعلى الظهر. يُقوي العضلات الخلفية للكتف ولوحي الكتف التي تضعف من الجلوس والاستخدام المفرط للهاتف.',muscles:['الكتف الخلفي (Rear Deltoid)','الروامبويد (Rhomboids)','الترابيز الأوسط','مثبتات لوح الكتف'],equipment:['رباط مقاومة خفيف'],sets:4,reps:'15',restSec:60,startPosition:'قف منتصبًا. أمسك الرباط أمامك بذراعين مفرودتين على مستوى الكتف. راحتا اليدين لأسفل. المسافة بين اليدين بعرض الكتفين.',steps:['أبقِ الذراعين مفرودتين طوال الحركة.','اسحب طرفي الرباط للخارج بفتح الذراعين جانبيًا.','ركّز على ضغط لوحي الكتف معًا — تخيّل أنك تعصر قلمًا بينهما.','استمر حتى يلمس الرباط صدرك أو قريبًا منه.','ثبّت لثانية مع ضغط لوحي الكتف.','أعد الذراعين ببطء لوضع البداية مع تحكم.'],breathing:'زفير أثناء السحب للخارج — شهيق أثناء العودة',tempo:'2-1-2-0',commonMistakes:['ثني المرفقين — أبقِهما مفرودين.','رفع الكتفين نحو الأذنين — اسحبهما لأسفل.','استخدام رباط قوي جدًا — ابدأ خفيفًا.'],warnings:[],progression:'استخدم رباطًا أقوى أو أضف ثبات 2-3 ثوانٍ.',regression:'استخدم رباطًا أخف أو قصّر المسافة بين اليدين.',rpe:'8',category:'strength-b'},
+
+'side-plank':{nameAr:'بلانك جانبي',nameEn:'Side Plank Hold',desc:'تمرين ثبات جانبي للجذع يُقوي العضلات المائلة والمؤخرة الوسطى وعضلات الكتف. مهم لبناء ثبات جانبي يقي من إصابات أسفل الظهر.',muscles:['العضلات المائلة (Obliques)','المؤخرة الوسطى (Gluteus Medius)','الكتف (Deltoid — ثبات)','عضلات البطن العميقة'],equipment:['لا شيء'],sets:4,reps:'25 ثانية لكل جانب',restSec:60,isTimed:true,timerSec:25,startPosition:'استلقِ على جانبك. المرفق تحت الكتف مباشرة. الرجلان ممتدتان وفوق بعضهما.',steps:['ارفع الوركين عن الأرض حتى يصبح جسمك على خط مستقيم.','شد البطن والمؤخرة بقوة لمنع هبوط الوركين.','اليد الحرة على الورك أو ممتدة نحو السقف.','حافظ على التوازن والثبات — لا تتأرجح.','تنفس بانتظام وحافظ على المدة المطلوبة.','أنزل ببطء وبدّل الجانب.'],breathing:'تنفس هادئ ومنتظم — لا تحبس النفس',tempo:'ثبات — مدة زمنية',commonMistakes:['هبوط الوركين — اضغطهما لأعلى.','وضع المرفق بعيدًا عن الكتف — تحت الكتف مباشرة.','حبس الأنفاس — استمر بالتنفس.'],warnings:[],progression:'أضف رفع الرجل العليا أو أطِل المدة لـ 35 ثانية.',regression:'اثنِ الركبتين واستند على الركبة السفلى.',rpe:'8',category:'strength-b'},
+
+'med-ball-slam':{nameAr:'ضرب الكرة الطبية',nameEn:'Medicine Ball Slam',desc:'تمرين انفجاري للجزء العلوي والجذع. يُفرّغ الطاقة ويبني القوة الانفجارية. ممتاز لتعليم إنتاج القوة بسرعة والتنسيق بين الجزء العلوي والسفلي.',muscles:['الكتفان','الظهر العريضة (Lats)','الجذع بالكامل (Core)','الورك (Hip Flexors)','الذراعان'],equipment:['كرة طبية (3-5 كجم)','سطح يمتص الارتداد (ليس خرسانة)'],sets:4,reps:'8',restSec:60,startPosition:'قف باتساع الكتفين. أمسك الكرة الطبية بكلتا اليدين أمام الصدر.',steps:['ارفع الكرة فوق رأسك مع مدّ الجسم بالكامل (قف على أطراف أصابعك).','خذ شهيقًا عميقًا في الأعلى.','بكل قوتك، اضرب الكرة على الأرض أمام قدميك مع زفير قوي.','استخدم ذراعيك وجذعك وانحنِ بالورك لتوليد القوة.','اثنِ الركبتين قليلاً أثناء الضربة لامتصاص الحركة.','التقط الكرة بعد الارتداد (أو ارفعها) وكرر فورًا.'],breathing:'شهيق أثناء الرفع — زفير انفجاري قوي أثناء الضربة',tempo:'انفجاري — أقوى ضربة ممكنة',commonMistakes:['استخدام الذراعين فقط بدل الجسم بالكامل — انحنِ بالورك.','ضربة ضعيفة — أعطِ كل ضربة 100% جهد.','عدم التقاط الكرة بشكل صحيح — اثنِ الركبتين.'],warnings:['استخدم كرة طبية (Slam Ball) وليس كرة ترتد كثيرًا.','تأكد من خلو المنطقة حولك.'],progression:'زد وزن الكرة 1 كجم أو زد السرعة.',regression:'استخدم كرة أخف (2-3 كجم).',rpe:'8',category:'strength-b'},
+
+'glute-bridge':{nameAr:'جسر الورك (تنشيط المؤخرة)',nameEn:'Glute Bridge',desc:'تمرين تنشيطي وتقوية للمؤخرة وأسفل الظهر. يُعلّم تنشيط المؤخرة بشكل صحيح وهو أساس لكل تمارين الأرجل. يُساعد في تصحيح ضعف المؤخرة الناتج عن الجلوس الطويل.',muscles:['المؤخرة (Glutes — الأساسي)','الفخذ الخلفي (Hamstrings)','أسفل الظهر (Erectors)','الجذع'],equipment:['لا شيء (يمكن إضافة دمبل)'],sets:4,reps:'12–15',restSec:60,startPosition:'استلقِ على ظهرك. اثنِ الركبتين 90° مع القدمين مسطحتين على الأرض باتساع الورك. الذراعان على الجانبين.',steps:['اضغط أسفل الظهر على الأرض لتنشيط البطن.','ادفع من الكعبين وارفع الوركين بقوة نحو السقف.','في أعلى الحركة، اعصر المؤخرة بأقصى قوة لمدة ثانيتين.','جسمك يشكل خطًا مستقيمًا من الكتف للركبة.','أنزل ببطء (عدّ 3 ثوانٍ) ولا تُرِح المؤخرة كاملاً على الأرض.','المس الأرض بخفة ثم ارفع مباشرة.'],breathing:'زفير أثناء الرفع — شهيق أثناء الإنزال',tempo:'2-2-3-0 (2 رفع، 2 ثبات، 3 نزول)',commonMistakes:['الرفع بأسفل الظهر بدل المؤخرة — ركّز على عصر المؤخرة.','التقويس المفرط لأسفل الظهر في الأعلى — توقف عند خط مستقيم.','الدفع من مقدمة القدم — ادفع من الكعبين.'],warnings:[],progression:'ضع دمبلاً على الوركين أو أدّه بقدم واحدة (Single Leg Bridge).',regression:'قلّل المدى أو عدد التكرارات.',rpe:'8',category:'strength-b'},
+
+// ==================== GENERAL PREP ====================
+'farmer-carry':{nameAr:'حمل المزارع',nameEn:'Farmer Carry',desc:'تمرين وظيفي شامل يبني قوة القبضة والجذع والأكتاف. يُعلّم الحفاظ على استقامة الجسم تحت الحمل أثناء المشي. ممتاز لبناء القوة العامة والثبات.',muscles:['قبضة اليد (Grip)','الساعد (Forearms)','الترابيز العلوي','الجذع (ثبات ديناميكي)','الورك (ثبات)','السمانة'],equipment:['دمبلان ثقيلان نسبيًا'],sets:4,reps:'20 ثانية مشي',restSec:35,isTimed:true,timerSec:20,startPosition:'ارفع دمبلاً ثقيلاً في كل يد بالرفعة الميتة. قف منتصبًا. الكتفان مشدودان للخلف والأسفل. النظر للأمام.',steps:['امشِ بخطوات قصيرة ومنتظمة.','حافظ على استقامة الجذع — لا تميل لأي جانب.','الكتفان مشدودان للخلف — لا تنحني.','شد البطن بقوة طوال المشي.','تنفس بانتظام رغم ثقل الحمل.','عند الانتهاء، أنزل الدمبلز ببطء وتحكم.'],breathing:'تنفس منتظم — شهيق وزفير قصيران',tempo:'خطوات قصيرة ومنتظمة — لا تسرع',commonMistakes:['انحناء الكتفين للأمام — اسحبهما للخلف.','خطوات طويلة — اجعلها قصيرة ومسيطرة.','ميل الجسم لجانب واحد — وزّع الحمل بالتساوي.','حبس النفس — استمر بالتنفس.'],warnings:['اختر وزنًا تستطيع حمله بتقنية سليمة. إذا مِلت، خفّف.'],progression:'زد الوزن أو المدة (25 ثانية).',regression:'استخدم أوزانًا أخف أو قصّر المسافة.',rpe:'7-8',category:'general'},
+
+'bear-crawl':{nameAr:'زحف الدب',nameEn:'Bear Crawl',desc:'تمرين حركة أساسي يبني قوة الجذع والكتفين والوركين بشكل وظيفي. يُحسّن التنسيق بين الأطراف العلوية والسفلية ويُنشط الجهاز العصبي.',muscles:['الكتف (Deltoids)','الجذع بالكامل','الورك (Hip Flexors)','الفخذ الأمامي','الذراعان'],equipment:['مساحة 10 أمتار'],sets:4,reps:'10 أمتار ذهاب + 10 أمتار إياب',restSec:35,startPosition:'ضع يديك على الأرض تحت الكتفين والركبتين تحت الوركين. ارفع ركبتيك 5 سم عن الأرض (وضع الدب).',steps:['تقدم بتحريك اليد اليمنى والقدم اليسرى (المقابلة) معًا خطوة قصيرة.','ثم حرك اليد اليسرى والقدم اليمنى.','أبقِ الركبتين 5-10 سم فوق الأرض طوال الحركة.','حافظ على ظهر مسطح — لا تُرفع المؤخرة عاليًا.','خطوات صغيرة ومنتظمة — لا تتسرع.','للعودة، ازحف للخلف بنفس النمط.'],breathing:'تنفس منتظم — لا تحبس النفس',tempo:'بطيء ومسيطر',commonMistakes:['رفع المؤخرة عاليًا — أبقِها في مستوى الكتفين.','خطوات كبيرة — اجعلها صغيرة ودقيقة.','تحريك الأطراف من نفس الجانب — استخدم المتقابل.'],warnings:['توقف إذا شعرت بألم في الكتف أو الرسغ.'],progression:'زد المسافة أو أضف رباط مقاومة حول الركبتين.',regression:'أبقِ الركبتين على الأرض (زحف عادي).',rpe:'7-8',category:'general'},
+
+'face-pull':{nameAr:'سحب وجهي بالرباط',nameEn:'Band Face Pull',desc:'تمرين أساسي لصحة الكتف وتصحيح الوضعية. يُقوي عضلات الدوران الخارجي والكتف الخلفي وأعلى الظهر. مهم جدًا لموازنة تمارين الضغط ومنع إصابات الكتف.',muscles:['الكتف الخلفي (Rear Deltoid)','عضلات الدوران الخارجي (External Rotators)','الترابيز الأوسط والسفلي','الروامبويد'],equipment:['رباط مقاومة مثبت على مستوى الوجه'],sets:4,reps:'15',restSec:35,startPosition:'أمسك طرفي الرباط بقبضة عادية. تراجع حتى يكون هناك توتر. الذراعان ممتدتان أمامك على مستوى الوجه.',steps:['اسحب طرفي الرباط نحو وجهك مع فتح المرفقين للخارج.','في نهاية الحركة، اسحب إصبعيك نحو أذنيك.','اضغط لوحي الكتف معًا بقوة.','المرفقان مرتفعان عند مستوى الكتف أو أعلى.','ثبّت لثانيتين في نهاية السحب مع ضغط أقصى.','أعد الذراعين ببطء لوضع البداية.'],breathing:'زفير أثناء السحب — شهيق أثناء العودة',tempo:'2-2-2-0',commonMistakes:['سحب نحو الصدر بدل الوجه — ارفع المرفقين.','استخدام الذراعين فقط — ابدأ بلوحي الكتف.','تقصير المدى — اسحب حتى النهاية.'],warnings:[],progression:'استخدم رباطًا أقوى أو أبطئ الحركة.',regression:'استخدم رباطًا أخف.',rpe:'7-8',category:'general'}
+};
+
+const SESSION_TEMPLATES={
+'strength-a':{totalTime:60,sections:[
+  {name:'إحماء وتنشيط حركي',dur:10,exs:['glute-bridge']},
+  {name:'قوة أساسية — أرجل وظهر',dur:25,exs:['goblet-squat','db-rdl','one-arm-db-row']},
+  {name:'قوة علوية وسحب',dur:12,exs:['db-floor-press','assisted-pullup','scapular-pullup']},
+  {name:'جذع وثبات',dur:8,exs:['dead-bug','pallof-press']},
+  {name:'تهدئة وإطالة',dur:5,exs:[]}
+],warnings:['التقنية الصحيحة قبل زيادة الحمل. لا تدريب حتى الفشل العضلي.']},
+
+'speed':{totalTime:60,sections:[
+  {name:'إحماء ديناميكي',dur:10,exs:['a-skip']},
+  {name:'تقنية التسارع',dur:10,exs:['wall-drive','sprint-3m','sprint-5m']},
+  {name:'رشاقة وسرعة القدمين',dur:15,exs:['agility-ladder','t-drill']},
+  {name:'تغيير اتجاه',dur:10,exs:['lateral-shuffle','low-hurdles']},
+  {name:'بليومتري وتوازن',dur:10,exs:['ankle-hops','single-leg-balance']},
+  {name:'تهدئة',dur:5,exs:[]}
+],warnings:['المساحة 5 أمتار فقط للانطلاقات. إحماء كامل إلزامي. إشراف المدرب.']},
+
+'endurance':{totalTime:60,sections:[
+  {name:'إحماء تدريجي',dur:8,exs:[]},
+  {name:'تحمل قلبي — مشاية',dur:15,exs:['treadmill']},
+  {name:'تحمل قلبي — عجلة',dur:12,exs:['stationary-bike']},
+  {name:'نط الحبل',dur:6,exs:['jump-rope']},
+  {name:'دائرة تحمل عضلي',dur:14,exs:['endurance-circuit-squat','pushups','step-ups','bird-dog','mountain-climbers','modified-burpee']},
+  {name:'تهدئة وإطالة',dur:5,exs:[]}
+],warnings:['إذا شعرت بدوخة أو ضيق تنفس شديد، أبطئ فورًا.']},
+
+'strength-b':{totalTime:60,sections:[
+  {name:'إحماء وتنشيط',dur:10,exs:['glute-bridge']},
+  {name:'قدرة انفجارية',dur:12,exs:['squat-jump','broad-jump','med-ball-slam']},
+  {name:'قوة أحادية وعلوية',dur:22,exs:['db-reverse-lunge','db-shoulder-press','assisted-pullup','band-pull-apart']},
+  {name:'ثبات الجذع',dur:8,exs:['side-plank','pallof-press']},
+  {name:'تهدئة',dur:8,exs:[]}
+],warnings:['القفزات بعدد قليل (4-5) وهبوط مضبوط. إشراف المدرب للبليومتري.']},
+
+'general':{totalTime:60,sections:[
+  {name:'إحماء وحركة',dur:10,exs:['a-skip']},
+  {name:'رشاقة وتنسيق',dur:10,exs:['agility-ladder','ankle-hops']},
+  {name:'تحمل قلبي',dur:12,exs:['treadmill']},
+  {name:'قوة وظيفية',dur:16,exs:['farmer-carry','step-ups','pushups','bear-crawl','face-pull']},
+  {name:'توازن وجذع',dur:7,exs:['single-leg-balance','bird-dog']},
+  {name:'تهدئة',dur:5,exs:[]}
+],warnings:['حصة متوسطة الشدة. ركّز على التقنية والتنوع.']},
+
+'rest':{totalTime:0,sections:[],warnings:[],isRest:true}
+};
+
+const FITNESS_TESTS=[
+{id:'pullup',nameAr:'العقلة الصحيحة',nameEn:'Strict Pull-ups',unit:'تكرار',higher:true},
+{id:'pushup',nameAr:'الضغط الصحيح (60 ث)',nameEn:'Push-ups in 60s',unit:'تكرار',higher:true},
+{id:'plank',nameAr:'بلانك أمامي',nameEn:'Front Plank Hold',unit:'ثانية',higher:true},
+{id:'sprint5',nameAr:'انطلاق 5م',nameEn:'5m Sprint',unit:'ثانية',higher:false},
+{id:'agility',nameAr:'T-Drill رشاقة',nameEn:'T-Drill Time',unit:'ثانية',higher:false},
+{id:'balance',nameAr:'توازن قدم واحدة (عيون مغلقة)',nameEn:'SL Balance Eyes Closed',unit:'ثانية',higher:true},
+{id:'broadjump',nameAr:'قفزة أمامية',nameEn:'Broad Jump Distance',unit:'سم',higher:true},
+{id:'endurance',nameAr:'اختبار كوبر (12 د)',nameEn:'Cooper Test 12min',unit:'متر',higher:true}
+];
+
+function genCalendar(){const days=[];const s=new Date('2026-12-10');let sc=0;const dn=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];for(let i=0;i<56;i++){const d=new Date(s);d.setDate(s.getDate()+i);const dow=d.getDay();const wn=Math.floor(i/7)+1;const dt=DAY_TYPES[dow];const rest=dt.id==='rest';if(!rest)sc++;days.push({idx:i,date:d.toISOString().split('T')[0],dow,weekNum:wn,dayName:dn[dow],type:dt,tmpl:SESSION_TEMPLATES[dt.id],isRest:rest,sNum:rest?null:sc})}return days}
+const CAL=genCalendar();
+
+// =====================================================================
+// STORAGE
+// =====================================================================
+const S={
+  K:{SESSIONS:'midmar_sessions',WEIGHTS:'midmar_weights',TESTS:'midmar_tests',RECOVERY:'midmar_recovery',COACH:'midmar_coach',NOTES:'midmar_notes',SETTINGS:'midmar_settings'},
+  g(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
+  s(k,v){localStorage.setItem(k,JSON.stringify(v))},
+  getSession(d){return(this.g(this.K.SESSIONS)||{})[d]||null},
+  saveSession(d,data){const a=this.g(this.K.SESSIONS)||{};a[d]=data;this.s(this.K.SESSIONS,a)},
+  isDone(d){const s=this.getSession(d);return s&&s.completed},
+  doneCount(){const a=this.g(this.K.SESSIONS)||{};return Object.values(a).filter(x=>x.completed).length},
+  getLog(d,eid){const s=this.getSession(d);return s&&s.exercises?s.exercises[eid]||null:null},
+  saveLog(d,eid,log){const a=this.g(this.K.SESSIONS)||{};if(!a[d])a[d]={exercises:{}};if(!a[d].exercises)a[d].exercises={};a[d].exercises[eid]=log;this.s(this.K.SESSIONS,a)},
+  getWeights(eid){return(this.g(this.K.WEIGHTS)||{})[eid]||[]},
+  addWeight(eid,d,w){const a=this.g(this.K.WEIGHTS)||{};if(!a[eid])a[eid]=[];a[eid].push({date:d,weight:w});this.s(this.K.WEIGHTS,a)},
+  getTests(phase){return(this.g(this.K.TESTS)||{})[phase]||{}},
+  saveTest(phase,tid,val){const a=this.g(this.K.TESTS)||{};if(!a[phase])a[phase]={};a[phase][tid]={value:val,date:new Date().toISOString()};this.s(this.K.TESTS,a)},
+  getRec(d){return(this.g(this.K.RECOVERY)||{})[d]||null},
+  saveRec(d,data){const a=this.g(this.K.RECOVERY)||{};a[d]=data;this.s(this.K.RECOVERY,a)},
+  getCoach(){return this.g(this.K.COACH)||{}},
+  saveCoach(eid,ov){const a=this.g(this.K.COACH)||{};a[eid]=ov;this.s(this.K.COACH,a)},
+  resetCoach(){this.s(this.K.COACH,{})},
+  getEx(eid){const base=EXERCISES_DB[eid];if(!base)return null;const ov=this.getCoach()[eid];return ov?{...base,...ov,coachNotes:ov.notes||''}:base},
+  getNotes(d){return(this.g(this.K.NOTES)||{})[d]||''},
+  saveNotes(d,t){const a=this.g(this.K.NOTES)||{};a[d]=t;this.s(this.K.NOTES,a)},
+  theme(){return(this.g(this.K.SETTINGS)||{}).theme||'dark'},
+  setTheme(t){const a=this.g(this.K.SETTINGS)||{};a.theme=t;this.s(this.K.SETTINGS,a)},
+  vol(){return(this.g(this.K.SETTINGS)||{}).vol??0.6},
+  setVol(v){const a=this.g(this.K.SETTINGS)||{};a.vol=v;this.s(this.K.SETTINGS,a)},
+  exportAll(){const o={};Object.values(this.K).forEach(k=>{const v=this.g(k);if(v)o[k]=v});return JSON.stringify(o,null,2)},
+  importAll(json){try{const o=JSON.parse(json);Object.entries(o).forEach(([k,v])=>this.s(k,v));return true}catch{return false}},
+  exportCSV(){let csv='التاريخ,الحصة,الحالة,التمرين,الوزن,المجموعات,التكرارات,الصعوبة\n';const sessions=this.g(this.K.SESSIONS)||{};Object.entries(sessions).forEach(([d,s])=>{const day=CAL.find(x=>x.date===d);if(s.exercises){Object.entries(s.exercises).forEach(([eid,l])=>{const ex=EXERCISES_DB[eid];csv+=`${d},${day?day.sNum:''},${s.completed?'مكتمل':'جارٍ'},${ex?ex.nameAr:eid},${l.weight||''},${l.sets||''},${l.reps||''},${l.diff||''}\n`})}});return csv}
+};
+
+// =====================================================================
+// TIMER
+// =====================================================================
+class Timer{
+  constructor(opts={}){this.onTick=opts.onTick;this.onDone=opts.onDone;this.onProgress=opts.onProgress;this.onWarn=opts.onWarn;this.dur=opts.dur||0;this.cd=opts.countdown||false;this._running=false;this._start=0;this._elapsed=0;this._raf=null;this._lastWarnSec=-1;this._laps=[];this._warnAt=opts.warnAt||10;this._critAt=opts.critAt||5}
+  start(){if(this._running)return;this._running=true;this._start=performance.now()-this._elapsed*1000;this._tick()}
+  _tick(){if(!this._running)return;const now=performance.now();this._elapsed=(now-this._start)/1000;let val=this.cd?Math.max(0,this.dur-this._elapsed):this._elapsed;const pct=this.cd&&this.dur>0?((this.dur-val)/this.dur)*100:this.dur>0?(val/this.dur)*100:0;const phase=this.cd?(val<=this._critAt?'critical':val<=this._warnAt?'warn':'normal'):'normal';if(this.onTick)this.onTick(val,this._fmt(val),phase);if(this.onProgress)this.onProgress(Math.min(100,pct),phase);if(this.cd){const sec=Math.ceil(val);if(sec<=5&&sec>0&&sec!==this._lastWarnSec){this._lastWarnSec=sec;Snd.countdown(sec);if(sec===5&&this.onWarn)this.onWarn('warn')}if(val<=0){this._running=false;Snd.restEnd();Snd.vib(100);if(this.onDone)this.onDone();return}}this._raf=requestAnimationFrame(()=>this._tick())}
+  pause(){this._running=false;if(this._raf)cancelAnimationFrame(this._raf)}
+  reset(){this.pause();this._elapsed=0;this._lastWarnSec=-1;this._laps=[];const v=this.cd?this.dur:0;if(this.onTick)this.onTick(v,this._fmt(v),'normal');if(this.onProgress)this.onProgress(0,'normal')}
+  lap(){if(!this._running)return null;const t=this._elapsed;this._laps.push(t);return{num:this._laps.length,time:t,fmt:this._fmt(t)}}
+  laps(){return this._laps}
+  destroy(){this.pause()}
+  running(){return this._running}
+  elapsed(){return this._elapsed}
+  setDuration(d){this.dur=d}
+  _fmt(s){const m=Math.floor(s/60);const ss=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
+}
+
+class IntervalTimer{
+  constructor(opts){this.mode=opts.mode||'tabata';this.workSec=opts.workSec||20;this.restSec=opts.restSec||10;this.rounds=opts.rounds||8;this.prepareSec=opts.prepareSec||10;this.onTick=opts.onTick;this.onPhaseChange=opts.onPhaseChange;this.onRoundChange=opts.onRoundChange;this.onDone=opts.onDone;this.onProgress=opts.onProgress;this._timer=null;this._round=0;this._phase='idle';this._totalPhases=this.rounds*2;this._currentPhaseIdx=0}
+  start(){this._round=0;this._phase='prepare';if(this.onPhaseChange)this.onPhaseChange('prepare',0);this._startPhase(this.prepareSec)}
+  _startPhase(sec){if(this._timer)this._timer.destroy();this._timer=new Timer({dur:sec,countdown:true,onTick:(v,f,p)=>{if(this.onTick)this.onTick(v,f,this._phase,this._round,this.rounds);const totalSec=this.prepareSec+(this.workSec+this.restSec)*this.rounds;const elapsed=this._phase==='prepare'?(this.prepareSec-v):this.prepareSec+(this._round*(this.workSec+this.restSec))+(this._phase==='work'?(this.workSec-v):(this.workSec+this.restSec-v));if(this.onProgress)this.onProgress(Math.min(100,(elapsed/totalSec)*100),this._phase)},onDone:()=>this._nextPhase()});this._timer.start()}
+  _nextPhase(){if(this._phase==='prepare'){this._round=1;this._phase='work';Snd.sessionStart();Snd.vib(80);if(this.onPhaseChange)this.onPhaseChange('work',this._round);if(this.onRoundChange)this.onRoundChange(this._round,this.rounds);this._startPhase(this.workSec)}else if(this._phase==='work'){if(this._round>=this.rounds){this._phase='done';Snd.done();Snd.vib(200);if(this.onDone)this.onDone();return}this._phase='rest';Snd.restEnd();Snd.vib(50);if(this.onPhaseChange)this.onPhaseChange('rest',this._round);this._startPhase(this.restSec)}else if(this._phase==='rest'){this._round++;this._phase='work';Snd.timerStart();Snd.vib(80);if(this.onPhaseChange)this.onPhaseChange('work',this._round);if(this.onRoundChange)this.onRoundChange(this._round,this.rounds);this._startPhase(this.workSec)}}
+  pause(){if(this._timer)this._timer.pause()}
+  resume(){if(this._timer)this._timer.start()}
+  stop(){if(this._timer)this._timer.destroy();this._phase='idle'}
+  running(){return this._timer&&this._timer.running()}
+  phase(){return this._phase}
+}
+
+// =====================================================================
+// SOUND EFFECTS SYSTEM — نظام المؤثرات الصوتية
+// =====================================================================
+const Snd={
+  _ctx:null,_vol:0.6,_muted:false,
+  _get(){if(!this._ctx)this._ctx=new(window.AudioContext||window.webkitAudioContext)();if(this._ctx.state==='suspended')this._ctx.resume();return this._ctx},
+  setVol(v){this._vol=v;S.setVol(v);const lbl=document.getElementById('volLbl');if(lbl)lbl.textContent=Math.round(v*100)+'%'},
+  toggleMute(){this._muted=!this._muted;const ic=document.querySelector('.vol-icon');if(ic)ic.textContent=this._muted?'🔇':'🔊';if(!this._muted)this.click()},
+  _tone(freq,dur,vol,type='sine',delay=0){if(this._muted)return;try{const c=this._get();const o=c.createOscillator();const g=c.createGain();o.type=type;o.frequency.value=freq;const v=(vol||0.3)*this._vol;g.gain.setValueAtTime(0.001,c.currentTime+delay);g.gain.linearRampToValueAtTime(v,c.currentTime+delay+0.01);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+delay+dur);o.connect(g);g.connect(c.destination);o.start(c.currentTime+delay);o.stop(c.currentTime+delay+dur+0.05)}catch{}},
+  // — UI Sounds —
+  click(){this._tone(1800,0.06,0.15)},
+  nav(){this._tone(800,0.08,0.2);this._tone(1200,0.08,0.15,undefined,0.07)},
+  toggle(){this._tone(600,0.1,0.15);this._tone(900,0.1,0.15,undefined,0.08)},
+  // — Timer Sounds —
+  countdown(n){const freqs={3:600,2:800,1:1100};this._tone(freqs[n]||800,0.15,0.4)},
+  timerWarn(){for(let i=0;i<3;i++)this._tone(1000,0.08,0.3,undefined,i*0.12)},
+  restEnd(){this._tone(800,0.12,0.4);this._tone(1000,0.12,0.35,undefined,0.12);this._tone(1300,0.18,0.4,undefined,0.24)},
+  timerStart(){this._tone(500,0.15,0.25);this._tone(700,0.1,0.2,undefined,0.12)},
+  // — Achievement Sounds —
+  save(){this._tone(1200,0.08,0.2);this._tone(1600,0.1,0.2,undefined,0.08)},
+  exDone(){this._tone(800,0.1,0.25);this._tone(1000,0.1,0.25,undefined,0.1);this._tone(1200,0.15,0.3,undefined,0.2)},
+  sessionStart(){this._tone(400,0.15,0.3);this._tone(600,0.12,0.25,undefined,0.12);this._tone(800,0.12,0.25,undefined,0.24);this._tone(1200,0.2,0.3,undefined,0.36)},
+  done(){this._tone(600,0.1,0.35);this._tone(800,0.1,0.3,undefined,0.1);this._tone(1000,0.1,0.3,undefined,0.2);this._tone(1200,0.1,0.3,undefined,0.3);this._tone(1600,0.25,0.4,undefined,0.4)},
+  // — Feedback —
+  error(){this._tone(200,0.2,0.3,'square');this._tone(180,0.2,0.2,'square',0.15)},
+  diff(n){this._tone(600+n*150,0.08,0.15)},
+  // — Vibrate (mobile) —
+  vib(ms=30){try{navigator.vibrate&&navigator.vibrate(ms)}catch{}}
+};
+
+// =====================================================================
+// APP
+// =====================================================================
+let curPage='dashboard';let sessionTimer=null;const restTimers={};
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const t=S.theme();document.documentElement.setAttribute('data-theme',t);updateThemeUI(t);
+  Snd._vol=S.vol();
+  setTimeout(()=>{document.getElementById('splash').classList.add('gone');document.getElementById('app').classList.add('show');init()},1400);
+});
+
+function init(){
+  document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.p)));
+  // Swipe navigation for mobile
+  if('ontouchstart' in window){
+    const pages=['dashboard','calendar','today','stats','recovery'];
+    let touchStartX=0,touchStartY=0,swiping=false;
+    document.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;touchStartY=e.changedTouches[0].screenY;swiping=true},{passive:true});
+    document.addEventListener('touchend',e=>{if(!swiping)return;swiping=false;const dx=e.changedTouches[0].screenX-touchStartX;const dy=e.changedTouches[0].screenY-touchStartY;if(Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*0.6)return;const ci=pages.indexOf(curPage);if(ci<0)return;if(dx>0&&ci>0)go(pages[ci-1]);else if(dx<0&&ci<pages.length-1)go(pages[ci+1])},{passive:true});
+  }
+  // Prevent zoom on double-tap for iOS
+  let lastTap=0;document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTap<300&&e.target.closest('.btn,.timer-btn,.diff-btn,.ex-head,.nav-btn,.bnav-btn,.week-tab,.section-pill')){e.preventDefault()}lastTap=now},{passive:false});
+  renderDash();
+}
+
+function go(p){
+  if(p===curPage)return;
+  Snd.nav();curPage=p;
+  document.querySelectorAll('.nav-btn,.bnav-btn').forEach(b=>b.classList.toggle('active',b.dataset.p===p));
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
+  const el=document.getElementById('pg-'+p);if(el)el.classList.add('active');
+  ({dashboard:renderDash,calendar:renderCal,today:renderToday,stats:renderStats,tests:renderTests,recovery:renderRec,coach:renderCoach,export:renderExport}[p]||function(){})();
+  window.scrollTo(0,0);
+}
+
+function today(){return new Date().toISOString().split('T')[0]}
+function todayDay(){return CAL.find(d=>d.date===today())||null}
+function curWeek(){const t=new Date();const s=new Date(PROGRAM.startDate);const diff=Math.floor((t-s)/(864e5));if(diff<0)return 1;return Math.min(8,Math.floor(diff/7)+1)}
+function fmtDate(ds){const d=new Date(ds);const mo=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];return d.getDate()+' '+mo[d.getMonth()]}
+function toast(msg,type='ok'){const t=document.getElementById('toast');t.className='toast toast-'+type+' show';t.textContent=msg;if(type==='ok')Snd.save();else if(type==='err')Snd.error();else if(type==='warn')Snd.timerWarn();setTimeout(()=>t.classList.remove('show'),2800)}
+function openModal(title,body,foot){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalFoot').innerHTML=foot||'';document.getElementById('modalOv').classList.add('show');Snd.click()}
+function closeModal(){document.getElementById('modalOv').classList.remove('show');Snd.click()}
+function toggleTheme(){const c=document.documentElement.getAttribute('data-theme');const n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);S.setTheme(n);updateThemeUI(n);Snd.toggle()}
+function updateThemeUI(t){document.getElementById('themeIcon').textContent=t==='dark'?'☀️':'🌙';document.getElementById('themeLabel').textContent=t==='dark'?'الوضع الفاتح':'الوضع الداكن'}
+function rpeClass(r){if(!r)return'rpe-mid';const n=parseInt(r);return n<=5?'rpe-low':n<=7?'rpe-mid':'rpe-high'}
+
+// ===== DASHBOARD =====
+function renderDash(){
+  const done=S.doneCount();const pct=Math.round(done/PROGRAM.totalSessions*100);const w=curWeek();
+  document.getElementById('dWeek').textContent=w;
+  const circ=2*Math.PI*54;document.getElementById('dRing').style.strokeDashoffset=circ-(pct/100)*circ;
+  document.getElementById('dPct').textContent=pct+'%';document.getElementById('dCount').textContent=done+' / '+PROGRAM.totalSessions+' حصة';
+  document.getElementById('dWeekBadge').textContent='الأسبوع '+w;
+  const wi=WEEK_INSTRUCTIONS[w];if(wi)document.getElementById('dWeekInfo').innerHTML='<div style="font-weight:600;margin-bottom:4px">'+wi.subtitle+'</div><div class="muted" style="font-size:.82rem">'+wi.description+'</div>';
+  const wd=CAL.filter(d=>d.weekNum===w&&!d.isRest);const wDone=wd.filter(d=>S.isDone(d.date)).length;
+  document.getElementById('dWeekBar').style.width=(wd.length?Math.round(wDone/wd.length*100):0)+'%';
+  const td=todayDay();const el=document.getElementById('dToday');
+  if(!td)el.innerHTML='<p class="muted tc">البرنامج لم يبدأ بعد أو انتهى.</p>';
+  else if(td.isRest)el.innerHTML='<div class="tc" style="padding:16px"><div style="font-size:2rem;margin-bottom:8px">😴</div><div style="font-weight:600">'+td.type.name+'</div><div class="muted" style="font-size:.8rem;margin-top:4px">يوم استشفاء — استرح وسجّل حالتك</div><button class="btn btn-secondary btn-sm mt-md" onclick="go(\'recovery\')">تسجيل الاستشفاء</button></div>';
+  else{const isd=S.isDone(td.date);el.innerHTML='<div class="flex-center gap-md"><div style="width:10px;height:10px;border-radius:50%;background:'+td.type.color+'"></div><div style="flex:1"><div style="font-weight:600">'+td.type.name+'</div><div class="muted" style="font-size:.78rem">الحصة '+td.sNum+' — '+td.dayName+' '+fmtDate(td.date)+'</div></div>'+(isd?'<span class="badge badge-green">مكتملة ✓</span>':'')+'</div><button class="btn '+(isd?'btn-secondary':'btn-primary')+' btn-block mt-md" onclick="go(\'today\')">'+(isd?'مراجعة الحصة':'بدء التدريب ←')+'</button>'}
+}
+
+// ===== CALENDAR =====
+function renderCal(sw){
+  const w=sw||curWeek();let tabs='';for(let i=1;i<=8;i++)tabs+='<button class="week-tab '+(i===w?'active':'')+'" onclick="renderCal('+i+')">الأسبوع '+i+'</button>';
+  document.getElementById('weekTabs').innerHTML=tabs;
+  const wi=WEEK_INSTRUCTIONS[w];const instr=document.getElementById('weekInstr');
+  if(wi){instr.style.display='';instr.innerHTML='<strong>'+wi.subtitle+':</strong> '+wi.description}else{instr.style.display='none'}
+  const days=CAL.filter(d=>d.weekNum===w);const td=today();
+  let h='';days.forEach(d=>{const isT=d.date===td;const done=!d.isRest&&S.isDone(d.date);const dt=new Date(d.date);
+    h+='<div class="day-row'+(isT?' today':'')+(done?' done':'')+'" onclick="'+(d.isRest?"go('recovery')":"openDay('"+d.date+"')")+'"><div class="day-date"><div class="day-num">'+dt.getDate()+'</div><div class="day-name">'+d.dayName+'</div></div><div class="day-dot" style="background:'+d.type.color+'"></div><div class="day-info"><div class="day-type">'+d.type.name+'</div><div class="day-meta">'+(d.isRest?'يوم راحة':'الحصة '+d.sNum)+'</div></div>'+(done?'<span class="badge badge-green" style="font-size:.7rem">✓</span>':'')+'</div>'});
+  document.getElementById('calDays').innerHTML=h;
+}
+function openDay(ds){renderSession(ds);if(curPage!=='today')go('today')}
+
+// ===== TODAY / SESSION =====
+function renderToday(){const td=todayDay();if(!td){document.getElementById('todayBody').innerHTML='<div class="card tc"><p class="muted">البرنامج لم يبدأ بعد أو انتهى.</p></div>';return}renderSession(td.date)}
+
+function renderSession(ds){
+  const day=CAL.find(d=>d.date===ds);if(!day)return;
+  document.getElementById('todayHead').querySelector('h1').textContent=day.type.name;
+  document.getElementById('todaySub').textContent=day.dayName+' '+fmtDate(ds)+' — الأسبوع '+day.weekNum;
+  const body=document.getElementById('todayBody');
+  if(day.isRest){body.innerHTML='<div class="card tc" style="padding:32px"><div style="font-size:3rem;margin-bottom:12px">🧘</div><h2>يوم راحة واستشفاء</h2><p class="muted mt-sm">لا تمارين إجبارية — ركّز على التعافي</p><button class="btn btn-primary mt-lg" onclick="go(\'recovery\')">تسجيل الاستشفاء</button></div>';return}
+  if(curPage!=='today'){go('today');return}
+  const tmpl=day.tmpl;const isDone=S.isDone(ds);const wi=WEEK_INSTRUCTIONS[day.weekNum];curSessionTotalMin=tmpl.totalTime;
+  let h='';
+  if(wi)h+='<div class="alert alert-info mb-md"><strong>'+wi.subtitle+':</strong> '+wi.description+'</div>';
+  if(tmpl.warnings)tmpl.warnings.forEach(w=>{h+='<div class="alert alert-warn mb-md">⚠️ '+w+'</div>'});
+  h+='<div class="timer-block mb-md"><div class="card-head" style="justify-content:center;margin-bottom:8px"><span class="card-title">⏱️ مؤقت الحصة</span><span class="badge badge-lime" style="margin-right:8px">'+tmpl.totalTime+' د</span></div><div class="timer-time" id="sTimerD">00:00</div><div class="timer-label" id="sTimerLbl">الوقت المنقضي من '+tmpl.totalTime+' دقيقة</div><div class="timer-progress"><div class="timer-progress-fill normal" id="sTimerBar" style="width:0%"></div></div><div class="timer-controls"><button class="timer-btn timer-play" id="sTimerBtn" onclick="toggleSTimer()" title="تشغيل/إيقاف">▶</button><button class="timer-btn timer-lap" onclick="lapSTimer()" title="لفة">⊕</button><button class="timer-btn timer-reset" onclick="resetSTimer()" title="إعادة">⟲</button></div><div id="sTimerLaps" style="margin-top:8px;font-size:.72rem;color:var(--text-3)"></div></div>';
+  // Section progress pills
+  h+='<div class="section-pills" id="secPills">';tmpl.sections.forEach((sec,i)=>{h+='<button class="section-pill" data-si="'+i+'" onclick="scrollToSec('+i+')"><span class="pill-time">'+sec.dur+'د</span> '+sec.name+'</button>'});h+='</div>';
+  // Interval Timer Panel
+  h+='<div class="interval-panel"><div class="card-head"><span class="card-title">⏲️ مؤقت الفترات (Interval Timer)</span></div><div class="interval-modes"><button class="interval-mode-btn active" onclick="setIntervalMode(\'tabata\',this)">Tabata 20/10</button><button class="interval-mode-btn" onclick="setIntervalMode(\'emom\',this)">EMOM</button><button class="interval-mode-btn" onclick="setIntervalMode(\'custom\',this)">مخصص</button></div><div class="interval-config" id="intCfg"><div class="form-group"><label class="form-label">عمل (ث)</label><input type="number" class="input" id="intWork" value="20" min="5" max="120"></div><div class="form-group"><label class="form-label">راحة (ث)</label><input type="number" class="input" id="intRest" value="10" min="5" max="120"></div><div class="form-group"><label class="form-label">الجولات</label><input type="number" class="input" id="intRounds" value="8" min="1" max="30"></div><div class="form-group"><label class="form-label">استعداد (ث)</label><input type="number" class="input" id="intPrep" value="10" min="3" max="30"></div></div><div class="tc"><div class="interval-phase prepare" id="intPhase" style="display:none">استعداد</div><div class="timer-time" id="intTimerD" style="font-size:2rem">00:00</div><div id="intRoundLbl" style="font-size:.78rem;color:var(--text-2);margin:6px 0"></div><div class="timer-progress" style="margin-bottom:12px"><div class="timer-progress-fill normal" id="intBar" style="width:0%"></div></div><div class="timer-controls"><button class="timer-btn timer-play" id="intBtn" onclick="toggleInterval()">▶</button><button class="timer-btn timer-reset" onclick="stopInterval()">■</button></div></div></div>';
+  tmpl.sections.forEach((sec,si)=>{
+    h+='<div class="card mb-md" id="sec-'+si+'"><div class="card-head"><span class="card-title">'+sec.name+'</span><div style="display:flex;align-items:center;gap:8px"><span class="badge badge-lime">'+sec.dur+' د</span><button class="btn btn-sm btn-secondary" style="padding:4px 10px;font-size:.72rem" onclick="startSecTimer('+si+','+sec.dur*60+')">⏱️</button></div></div><div class="timer-progress" style="margin-bottom:10px"><div class="timer-progress-fill normal" id="secbar-'+si+'" style="width:0%"></div></div><div id="sectimer-'+si+'" style="font-family:var(--font-en);font-size:.78rem;color:var(--text-3);margin-bottom:8px;display:none"></div>';
+    if(!sec.exs.length)h+='<p class="muted" style="font-size:.8rem">تمارين حرة — إطالة ديناميكية / تمرير كرة / هرولة خفيفة</p>';
+    sec.exs.forEach(eid=>{const ex=S.getEx(eid);if(!ex)return;const log=S.getLog(ds,eid);const exDone=log&&log.completed;
+      h+='<div class="ex-card'+(exDone?' done':'')+'" id="ex-'+eid+'"><div class="ex-head" onclick="toggleEx(\''+eid+'\')"><div><span class="ex-name">'+ex.nameAr+'</span><span class="ex-name-en">'+ex.nameEn+'</span></div><div class="flex-center gap-sm"><span class="rpe-badge '+rpeClass(ex.rpe)+'">RPE '+ex.rpe+'</span><span class="ex-sets">'+ex.sets+' × '+ex.reps+'</span></div></div><div class="ex-body"><div class="ex-content">';
+      // Description
+      if(ex.desc)h+='<div class="ex-desc">'+ex.desc+'</div>';
+      // Meta tags
+      h+='<div class="ex-meta-row">';
+      ex.muscles.forEach(m=>{h+='<span class="ex-tag">💪 '+m+'</span>'});
+      h+='</div>';
+      if(ex.equipment.length)h+='<div class="ex-meta-row">'+ex.equipment.map(e=>'<span class="ex-tag">🏋️ '+e+'</span>').join('')+'</div>';
+      // Start position
+      h+='<div class="ex-section"><h4>📍 وضع البداية</h4><p>'+ex.startPosition+'</p></div>';
+      // Steps
+      h+='<div class="ex-section"><h4>📋 خطوات التنفيذ</h4><ol style="padding-right:18px">';ex.steps.forEach((s,i)=>{h+='<li style="margin-bottom:5px;color:var(--text-2);font-size:.82rem">'+s+'</li>'});h+='</ol></div>';
+      // Breathing & Tempo
+      h+='<div class="ex-two-col">';
+      if(ex.breathing)h+='<div class="ex-info-box"><div class="label">🫁 التنفس</div><div class="val">'+ex.breathing+'</div></div>';
+      if(ex.tempo)h+='<div class="ex-info-box"><div class="label">⏱️ الإيقاع (Tempo)</div><div class="val text-en">'+ex.tempo+'</div></div>';
+      h+='</div>';
+      // Common mistakes
+      if(ex.commonMistakes.length)h+='<div class="ex-section"><h4>❌ أخطاء شائعة</h4><ul>'+ex.commonMistakes.map(m=>'<li>'+m+'</li>').join('')+'</ul></div>';
+      // Warnings
+      if(ex.warnings&&ex.warnings.length){h+='<div class="alert alert-warn" style="font-size:.8rem">';ex.warnings.forEach(w=>{h+='<div>⚠️ '+w+'</div>'});h+='</div>'}
+      // Progression & Regression
+      h+='<div class="ex-two-col">';
+      if(ex.progression)h+='<div class="ex-info-box"><div class="label">📈 التقدم</div><div class="val">'+ex.progression+'</div></div>';
+      if(ex.regression)h+='<div class="ex-info-box"><div class="label">📉 التسهيل</div><div class="val">'+ex.regression+'</div></div>';
+      h+='</div>';
+      // Coach notes
+      if(ex.coachNotes)h+='<div class="alert alert-info" style="font-size:.8rem"><strong>🎯 ملاحظة المدرب:</strong> '+ex.coachNotes+'</div>';
+      // Rest timer with ring
+      const restS=ex.isTimed?ex.timerSec:ex.restSec;
+      h+='<div class="mini-timer" id="mt-'+eid+'"><div class="rest-ring"><svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="var(--border)" stroke-width="5"/><circle cx="40" cy="40" r="34" fill="none" stroke="var(--lime)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(2*Math.PI*34).toFixed(1)+'" stroke-dashoffset="0" id="rr-'+eid+'"/></svg><div class="rest-ring-text" id="rt-'+eid+'">'+restS+'</div></div><div class="timer-label">'+(ex.isTimed?'⏱️ مؤقت التمرين ('+restS+' ث)':'💤 راحة بين المجموعات ('+restS+' ث)')+'</div><div class="timer-progress"><div class="timer-progress-fill normal" id="rb-'+eid+'" style="width:0%"></div></div><div class="timer-controls"><button class="timer-btn timer-play" onclick="startRest(\''+eid+'\','+restS+')">▶</button><button class="timer-btn timer-reset" onclick="resetRest(\''+eid+'\')">⟲</button></div></div>';
+      // Logging
+      const l=log||{};
+      h+='<div style="border-top:1px solid var(--border);padding-top:14px;margin-top:14px"><div style="font-weight:600;font-size:.82rem;margin-bottom:10px">📊 تسجيل الأداء</div><div class="log-grid"><div class="log-field"><label>الوزن (كجم)</label><input type="number" step="0.5" min="0" id="lw-'+eid+'" value="'+(l.weight||'')+'" placeholder="—"></div><div class="log-field"><label>المجموعات</label><input type="number" min="0" id="ls-'+eid+'" value="'+(l.sets||ex.sets)+'" placeholder="'+ex.sets+'"></div><div class="log-field"><label>التكرارات</label><input type="text" id="lr-'+eid+'" value="'+(l.reps||'')+'" placeholder="'+ex.reps+'"></div></div>';
+      h+='<div class="form-group"><label class="form-label">الصعوبة المحسوسة</label><div class="diff-row">';
+      for(let i=1;i<=5;i++)h+='<button class="diff-btn'+(l.diff===i?' active':'')+'" onclick="setDiff(\''+eid+'\','+i+',this)">'+i+'</button>';
+      h+='</div></div><div class="form-group"><label class="form-label">ملاحظات</label><input class="input" id="ln-'+eid+'" value="'+(l.notes||'')+'" placeholder="كيف كان أداؤك؟"></div><button class="btn btn-primary btn-sm" onclick="saveLog(\''+eid+'\',\''+ds+'\')">✓ حفظ التمرين</button></div>';
+      h+='</div></div></div>'});
+    h+='</div>'});
+  const notes=S.getNotes(ds);
+  h+='<div class="card mb-md"><div class="card-head"><span class="card-title">ملاحظات اليوم</span></div><textarea class="input" id="dayNotes" placeholder="اكتب ملاحظاتك عن الحصة..." onchange="S.saveNotes(\''+ds+'\',this.value)">'+notes+'</textarea></div>';
+  h+='<button class="btn '+(isDone?'btn-secondary':'btn-primary')+' btn-lg btn-block" onclick="completeSession(\''+ds+'\','+day.sNum+')">'+(isDone?'✓ الحصة مكتملة — عرض الملخص':'إنهاء الحصة وحفظ البيانات')+'</button>';
+  body.innerHTML=h;initSTimer();
+}
+
+function toggleEx(eid){const card=document.getElementById('ex-'+eid);if(card){card.classList.toggle('open');Snd.click()}}
+function setDiff(eid,n,btn){btn.parentElement.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');Snd.diff(n);Snd.vib(20)}
+function saveLog(eid,ds){
+  const log={weight:parseFloat(document.getElementById('lw-'+eid)?.value)||null,sets:parseInt(document.getElementById('ls-'+eid)?.value)||null,reps:document.getElementById('lr-'+eid)?.value||null,diff:null,notes:document.getElementById('ln-'+eid)?.value||'',completed:true};
+  const ab=document.querySelector('#ex-'+eid+' .diff-btn.active');if(ab)log.diff=parseInt(ab.textContent);
+  S.saveLog(ds,eid,log);if(log.weight)S.addWeight(eid,ds,log.weight);
+  document.getElementById('ex-'+eid)?.classList.add('done');Snd.exDone();Snd.vib(50);toast('تم حفظ بيانات التمرين');
+}
+function completeSession(ds,sNum){
+  const existing=S.getSession(ds);if(existing&&existing.completed){showSummary(ds,sNum);return}
+  const data=S.getSession(ds)||{};data.completed=true;data.sessionNumber=sNum;data.completedAt=new Date().toISOString();
+  if(sessionTimer)data.totalTime=Math.round(sessionTimer.elapsed());
+  S.saveSession(ds,data);Snd.done();Snd.vib(100);showSummary(ds,sNum);
+}
+function showSummary(ds,sNum){
+  const data=S.getSession(ds)||{};const exs=data.exercises||{};const total=Object.keys(exs).length;const done=Object.values(exs).filter(e=>e.completed).length;
+  openModal('ملخص الحصة','<div class="tc mb-lg"><div style="font-size:3rem;margin-bottom:8px">🎉</div><h2>أحسنت! الحصة '+sNum+' مكتملة</h2><p class="muted">'+fmtDate(ds)+'</p></div><div class="grid grid-3"><div class="card stat"><div class="stat-val">'+done+'/'+total+'</div><div class="stat-label">تمارين</div></div><div class="card stat"><div class="stat-val">'+(data.totalTime?Math.round(data.totalTime/60):'—')+'</div><div class="stat-label">دقيقة</div></div><div class="card stat"><div class="stat-val">'+S.doneCount()+'/40</div><div class="stat-label">إجمالي الحصص</div></div></div>','<button class="btn btn-primary" onclick="closeModal()">إغلاق</button>');
+}
+let curSessionTotalMin=60;
+function initSTimer(){if(sessionTimer)sessionTimer.destroy();const totalSec=curSessionTotalMin*60;sessionTimer=new Timer({dur:totalSec,onTick:(v,f,phase)=>{const el=document.getElementById('sTimerD');if(el){el.textContent=f;el.className='timer-time'+(v>totalSec*0.9?' warn':'')+(v>totalSec?' critical':'')}const lbl=document.getElementById('sTimerLbl');if(lbl){const rem=Math.max(0,totalSec-v);lbl.textContent='متبقي '+Timer.prototype._fmt.call({},rem)+' من '+curSessionTotalMin+' د'}},onProgress:(pct)=>{const bar=document.getElementById('sTimerBar');if(bar){bar.style.width=pct+'%';bar.className='timer-progress-fill '+(pct>90?'critical':pct>75?'warn':'normal')}}})}
+function toggleSTimer(){if(!sessionTimer)return;const btn=document.getElementById('sTimerBtn');if(sessionTimer.running()){sessionTimer.pause();btn.textContent='▶';btn.className='timer-btn timer-play';Snd.click()}else{sessionTimer.start();btn.textContent='⏸';btn.className='timer-btn timer-pause';Snd.timerStart();Snd.vib(30)}}
+function resetSTimer(){if(!sessionTimer)return;sessionTimer.reset();const btn=document.getElementById('sTimerBtn');btn.textContent='▶';btn.className='timer-btn timer-play';document.getElementById('sTimerLaps').innerHTML='';Snd.click()}
+function lapSTimer(){if(!sessionTimer)return;const l=sessionTimer.lap();if(l){Snd.save();const el=document.getElementById('sTimerLaps');if(el)el.innerHTML+='<span style="display:inline-block;padding:3px 8px;margin:2px;background:var(--bg-glass);border-radius:8px;font-family:var(--font-en)">L'+l.num+': '+l.fmt+'</span>'}}
+function scrollToSec(i){const cards=document.querySelectorAll('#todayBody > .card.mb-md');if(cards[i+1])cards[i+1].scrollIntoView({behavior:'smooth',block:'start'});const pills=document.querySelectorAll('.section-pill');pills.forEach((p,j)=>p.classList.toggle('active',j===i));Snd.nav()}
+function startRest(eid,sec){if(restTimers[eid])restTimers[eid].destroy();Snd.timerStart();Snd.vib(30);const circ=2*Math.PI*34;const mt=document.getElementById('mt-'+eid);if(mt)mt.classList.add('running');restTimers[eid]=new Timer({dur:sec,countdown:true,warnAt:Math.min(10,Math.floor(sec*.3)),critAt:Math.min(5,Math.floor(sec*.15)),onTick:(v,f,phase)=>{const el=document.getElementById('rt-'+eid);if(el)el.textContent=Math.ceil(v)},onProgress:(pct,phase)=>{const ring=document.getElementById('rr-'+eid);if(ring){ring.style.strokeDashoffset=circ*(1-pct/100);ring.style.stroke=phase==='critical'?'var(--red)':phase==='warn'?'var(--orange)':'var(--lime)'}const bar=document.getElementById('rb-'+eid);if(bar){bar.style.width=pct+'%';bar.className='timer-progress-fill '+phase}},onDone:()=>{if(mt)mt.classList.remove('running');toast('انتهت الراحة — ابدأ المجموعة التالية!','warn');const el=document.getElementById('rt-'+eid);if(el)el.textContent='✓'}});restTimers[eid].start()}
+function resetRest(eid){if(restTimers[eid]){restTimers[eid].destroy();delete restTimers[eid]}const mt=document.getElementById('mt-'+eid);if(mt)mt.classList.remove('running');const ring=document.getElementById('rr-'+eid);if(ring){ring.style.strokeDashoffset=0;ring.style.stroke='var(--lime)'}const bar=document.getElementById('rb-'+eid);if(bar){bar.style.width='0%';bar.className='timer-progress-fill normal'}Snd.click()}
+// === INTERVAL TIMER ===
+let curInterval=null;
+function setIntervalMode(mode,btn){btn.parentElement.querySelectorAll('.interval-mode-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const presets={tabata:{w:20,r:10,rounds:8},emom:{w:50,r:10,rounds:6},custom:{w:30,r:15,rounds:5}};const p=presets[mode]||presets.custom;document.getElementById('intWork').value=p.w;document.getElementById('intRest').value=p.r;document.getElementById('intRounds').value=p.rounds;Snd.click()}
+function toggleInterval(){if(curInterval&&curInterval.running()){curInterval.pause();document.getElementById('intBtn').textContent='▶';document.getElementById('intBtn').className='timer-btn timer-play';Snd.click();return}if(curInterval&&curInterval.phase()!=='idle'&&curInterval.phase()!=='done'){curInterval.resume();document.getElementById('intBtn').textContent='⏸';document.getElementById('intBtn').className='timer-btn timer-pause';return}const w=parseInt(document.getElementById('intWork').value)||20;const r=parseInt(document.getElementById('intRest').value)||10;const rounds=parseInt(document.getElementById('intRounds').value)||8;const prep=parseInt(document.getElementById('intPrep').value)||10;curInterval=new IntervalTimer({workSec:w,restSec:r,rounds:rounds,prepareSec:prep,onTick:(v,f,phase,round,total)=>{const el=document.getElementById('intTimerD');if(el)el.textContent=f},onPhaseChange:(phase,round)=>{const el=document.getElementById('intPhase');if(el){el.style.display='inline-block';el.className='interval-phase '+(phase==='work'?'work':phase==='rest'?'rest-phase':'prepare');el.textContent=phase==='work'?'💪 عمل!':phase==='rest'?'😮‍💨 راحة':'🔄 استعداد...'}},onRoundChange:(round,total)=>{const el=document.getElementById('intRoundLbl');if(el)el.textContent='الجولة '+round+' / '+total},onProgress:(pct,phase)=>{const bar=document.getElementById('intBar');if(bar){bar.style.width=pct+'%';bar.className='timer-progress-fill '+(phase==='work'?'normal':phase==='rest'?'warn':'normal')}},onDone:()=>{document.getElementById('intPhase').textContent='🎉 انتهى!';document.getElementById('intPhase').className='interval-phase work';document.getElementById('intBtn').textContent='▶';document.getElementById('intBtn').className='timer-btn timer-play';toast('انتهت جميع الجولات! 💪')}});curInterval.start();document.getElementById('intBtn').textContent='⏸';document.getElementById('intBtn').className='timer-btn timer-pause';Snd.sessionStart()}
+function stopInterval(){if(curInterval){curInterval.stop();curInterval=null}document.getElementById('intTimerD').textContent='00:00';document.getElementById('intPhase').style.display='none';document.getElementById('intRoundLbl').textContent='';document.getElementById('intBar').style.width='0%';document.getElementById('intBtn').textContent='▶';document.getElementById('intBtn').className='timer-btn timer-play';Snd.click()}
+
+// ===== SECTION TIMERS =====
+const secTimers={};
+function startSecTimer(si,sec){if(secTimers[si])secTimers[si].destroy();Snd.timerStart();document.getElementById('sectimer-'+si).style.display='block';const pill=document.querySelector('.section-pill[data-si="'+si+'"]');if(pill)pill.classList.add('active');secTimers[si]=new Timer({dur:sec,countdown:true,warnAt:Math.floor(sec*.2),critAt:Math.floor(sec*.08),onTick:(v,f)=>{const el=document.getElementById('sectimer-'+si);if(el)el.textContent='⏱️ متبقي: '+f},onProgress:(pct,phase)=>{const bar=document.getElementById('secbar-'+si);if(bar){bar.style.width=pct+'%';bar.className='timer-progress-fill '+phase}},onDone:()=>{toast('انتهى وقت القسم — انتقل للتالي!','warn');const p2=document.querySelector('.section-pill[data-si="'+si+'"]');if(p2){p2.classList.remove('active');p2.classList.add('done')}const nxt=document.querySelector('.section-pill[data-si="'+(si+1)+'"]');if(nxt){nxt.classList.add('active');const card=document.getElementById('sec-'+(si+1));if(card)card.scrollIntoView({behavior:'smooth',block:'start'})}}});secTimers[si].start()}
+
+// ===== STATS =====
+function renderStats(){
+  const sessions=S.g(S.K.SESSIONS)||{};const completed=Object.entries(sessions).filter(([k,v])=>v.completed);
+  const possible=CAL.filter(d=>!d.isRest&&new Date(d.date)<=new Date()).length;
+  const adh=possible>0?Math.round(completed.length/possible*100):0;
+  let h='<div class="grid grid-3 mb-lg"><div class="card stat"><div class="stat-val">'+adh+'%</div><div class="stat-label">نسبة الالتزام</div></div><div class="card stat"><div class="stat-val">'+completed.length+'</div><div class="stat-label">حصص مكتملة</div></div><div class="card stat"><div class="stat-val">'+(PROGRAM.totalSessions-completed.length)+'</div><div class="stat-label">حصص متبقية</div></div></div>';
+  h+='<div class="card mb-md"><div class="card-head"><span class="card-title">الالتزام الأسبوعي</span></div><div class="bars">';
+  for(let w=1;w<=8;w++){const wd=CAL.filter(d=>d.weekNum===w&&!d.isRest);const wp=wd.filter(d=>new Date(d.date)<=new Date());const wc=wp.filter(d=>S.isDone(d.date)).length;const pct=wp.length?Math.round(wc/wp.length*100):0;h+='<div class="bar-col"><div class="bar-fill" style="height:'+Math.max(pct,4)+'%"></div><div class="bar-lbl">أ'+w+'</div></div>'}
+  h+='</div></div>';
+  const keyEx=['goblet-squat','db-floor-press','db-rdl','db-reverse-lunge','db-shoulder-press','assisted-pullup'];
+  h+='<div class="card mb-md"><div class="card-head"><span class="card-title">تطور الأوزان</span></div>';let hasW=false;
+  keyEx.forEach(eid=>{const hist=S.getWeights(eid);if(hist.length){hasW=true;const ex=EXERCISES_DB[eid];h+='<div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)"><div style="font-weight:600;font-size:.85rem">'+ex.nameAr+'</div><div class="flex gap-md mt-sm" style="overflow-x:auto">';hist.forEach(e=>{h+='<div class="tc" style="min-width:50px"><div class="stat-val" style="font-size:1.1rem">'+e.weight+'</div><div style="font-size:.6rem;color:var(--text-3)">'+fmtDate(e.date)+'</div></div>'});h+='</div></div>'}});
+  if(!hasW)h+='<p class="muted tc" style="padding:24px">لا توجد بيانات أوزان مسجلة بعد — ابدأ التمرين!</p>';
+  h+='</div>';document.getElementById('statsBody').innerHTML=h;
+}
+
+// ===== TESTS =====
+function renderTests(){
+  const pre=S.getTests('pre');const post=S.getTests('post');
+  let h='<div class="alert alert-info mb-md">ℹ️ تُنفذ الاختبارات بإشراف المدرب. <strong>لا اختبارات للقوة القصوى (1RM). العمر 13 — السلامة أولاً.</strong></div>';
+  h+='<div class="flex gap-md mb-lg"><button class="btn btn-primary" id="preBtn" onclick="showTests(\'pre\')">اختبار الأسبوع 1</button><button class="btn btn-secondary" id="postBtn" onclick="showTests(\'post\')">اختبار الأسبوع 8</button></div>';
+  h+='<div id="testForm">'+buildTestForm('pre',pre)+'</div>';
+  if(Object.keys(pre).length&&Object.keys(post).length){
+    h+='<div class="card mt-lg"><div class="card-head"><span class="card-title">مقارنة القياسين</span></div><div style="overflow-x:auto"><table style="width:100%;font-size:.82rem;border-collapse:collapse"><tr style="border-bottom:1px solid var(--border)"><th style="padding:10px;text-align:right">الاختبار</th><th style="padding:10px">الأسبوع 1</th><th style="padding:10px">الأسبوع 8</th><th style="padding:10px">التحسن</th></tr>';
+    FITNESS_TESTS.forEach(t=>{const p=pre[t.id],po=post[t.id];if(p&&po){const pv=parseFloat(p.value),pov=parseFloat(po.value);let imp='';if(!isNaN(pv)&&!isNaN(pov)&&pv>0){imp=t.higher?Math.round((pov-pv)/pv*100)+'%':Math.round((pv-pov)/pv*100)+'%'}h+='<tr style="border-bottom:1px solid var(--border)"><td style="padding:10px;font-weight:600">'+t.nameAr+'</td><td style="padding:10px" class="text-en">'+p.value+' '+t.unit+'</td><td style="padding:10px" class="text-en">'+po.value+' '+t.unit+'</td><td style="padding:10px"><span class="badge '+(imp.startsWith('-')?'badge-red':'badge-green')+'">'+imp+'</span></td></tr>'}});
+    h+='</table></div></div>'}
+  document.getElementById('testsBody').innerHTML=h;
+}
+function buildTestForm(phase,results){
+  let h='<div class="card"><div class="card-head"><span class="card-title">اختبار '+(phase==='pre'?'الأسبوع 1 (قبلي)':'الأسبوع 8 (بعدي)')+'</span></div>';
+  FITNESS_TESTS.forEach(t=>{const v=results[t.id]?results[t.id].value:'';h+='<div class="form-group"><label class="form-label">'+t.nameAr+' <span class="text-en">('+t.nameEn+')</span></label><div class="flex-center gap-sm"><input type="number" step="0.1" min="0" class="input" style="max-width:120px" id="t-'+phase+'-'+t.id+'" value="'+v+'" placeholder="—"><span class="muted" style="font-size:.8rem">'+t.unit+'</span><button class="btn btn-sm btn-primary" onclick="saveTest(\''+phase+'\',\''+t.id+'\')">حفظ</button></div></div>'});
+  return h+'</div>';
+}
+function showTests(phase){document.getElementById('testForm').innerHTML=buildTestForm(phase,S.getTests(phase));document.getElementById('preBtn').className='btn '+(phase==='pre'?'btn-primary':'btn-secondary');document.getElementById('postBtn').className='btn '+(phase==='post'?'btn-primary':'btn-secondary');Snd.click()}
+function saveTest(phase,tid){const v=document.getElementById('t-'+phase+'-'+tid)?.value;if(!v)return;S.saveTest(phase,tid,parseFloat(v));toast('تم حفظ نتيجة الاختبار')}
+
+// ===== RECOVERY =====
+let recTemp={};
+function renderRec(){
+  const ds=today();const log=S.getRec(ds)||{};recTemp={};
+  let h='<div class="card mb-md"><div class="card-head"><span class="card-title">تسجيل اليوم — '+fmtDate(ds)+'</span></div>';
+  h+='<div class="form-group"><label class="form-label">ساعات النوم</label><input type="number" step="0.5" min="0" max="24" class="input" style="max-width:120px" id="recSleep" value="'+(log.sleep||'')+'" placeholder="—"></div>';
+  h+='<div class="form-group"><label class="form-label">مستوى التعب (1=ممتاز، 5=مرهق)</label><div class="diff-row">';
+  for(let i=1;i<=5;i++)h+='<button class="diff-btn'+(log.fatigue===i?' active':'')+'" onclick="setRecF(\'fatigue\','+i+',this)">'+i+'</button>';
+  h+='</div></div><div class="form-group"><label class="form-label">الألم (1=لا شيء، 5=شديد)</label><div class="diff-row">';
+  for(let i=1;i<=5;i++)h+='<button class="diff-btn'+(log.pain===i?' active':'')+'" onclick="setRecF(\'pain\','+i+',this)">'+i+'</button>';
+  h+='</div></div><div class="form-group"><label class="form-label">شرب الماء (أكواب)</label><input type="number" min="0" max="20" class="input" style="max-width:120px" id="recWater" value="'+(log.water||'')+'" placeholder="—"></div>';
+  h+='<div class="form-group"><label class="form-label">ملاحظات</label><textarea class="input" id="recNotes" placeholder="كيف تشعر اليوم؟ أي ألم أو تعب؟">'+(log.notes||'')+'</textarea></div>';
+  h+='<button class="btn btn-primary btn-block" onclick="saveRec(\''+ds+'\')">حفظ تسجيل الاستشفاء</button></div>';
+  h+='<div class="alert alert-danger hidden" id="painWarn">⚠️ <strong>تنبيه هام:</strong> إذا كنت تشعر بألم شديد (4-5)، أوقف التمرين المعني فورًا وأبلغ المدرب. لا تتجاهل الألم.</div>';
+  const all=S.g(S.K.RECOVERY)||{};const entries=Object.entries(all).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7);
+  if(entries.length){h+='<div class="card mt-lg"><div class="card-head"><span class="card-title">سجل الاستشفاء (آخر 7 أيام)</span></div>';entries.forEach(([d,r])=>{h+='<div style="padding:10px 0;border-bottom:1px solid var(--border);font-size:.82rem"><div class="flex jb"><span style="font-weight:600">'+fmtDate(d)+'</span><span class="muted">نوم: '+(r.sleep||'—')+' | تعب: '+(r.fatigue||'—')+' | ألم: '+(r.pain||'—')+' | ماء: '+(r.water||'—')+'</span></div>'+(r.notes?'<p class="muted mt-sm">'+r.notes+'</p>':'')+'</div>'});h+='</div>'}
+  document.getElementById('recBody').innerHTML=h;
+  if(log.pain>=4)document.getElementById('painWarn')?.classList.remove('hidden');
+}
+function setRecF(f,v,btn){recTemp[f]=v;btn.parentElement.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');Snd.diff(v);if(f==='pain'){const pw=document.getElementById('painWarn');if(pw){v>=4?pw.classList.remove('hidden'):pw.classList.add('hidden')}}}
+function saveRec(ds){S.saveRec(ds,{sleep:parseFloat(document.getElementById('recSleep')?.value)||null,fatigue:recTemp.fatigue||null,pain:recTemp.pain||null,water:parseInt(document.getElementById('recWater')?.value)||null,notes:document.getElementById('recNotes')?.value||'',date:ds});toast('تم حفظ تسجيل الاستشفاء')}
+
+// ===== COACH =====
+function renderCoach(){
+  let h='<div class="alert alert-info mb-md">ℹ️ يمكن للمدرب تعديل الأوزان والتكرارات والراحة. التعديلات تُطبق فوق البرنامج الأصلي — يمكن الاستعادة في أي وقت.<br><strong>لا يوجد نظام حماية حقيقي — أي شخص يستطيع التعديل.</strong></div><button class="btn btn-danger btn-sm mb-lg" onclick="resetCoachAll()">↻ استعادة البرنامج الأصلي</button>';
+  const ov=S.getCoach();
+  Object.entries(EXERCISES_DB).forEach(([eid,ex])=>{const o=ov[eid]||{};
+    h+='<div class="card" style="padding:14px"><div class="flex jb flex-center mb-sm"><div><span style="font-weight:600;font-size:.88rem">'+ex.nameAr+'</span> <span class="text-en" style="font-size:.72rem;color:var(--text-3)">'+ex.nameEn+'</span></div>'+(o.sets||o.reps||o.restSec?'<span class="badge badge-orange">معدّل</span>':'<span class="badge badge-lime">أصلي</span>')+'</div><div class="log-grid"><div class="log-field"><label>المجموعات</label><input type="number" min="1" id="cs-'+eid+'" value="'+(o.sets||ex.sets)+'" placeholder="'+ex.sets+'"></div><div class="log-field"><label>التكرارات</label><input type="text" id="cr-'+eid+'" value="'+(o.reps||ex.reps)+'" placeholder="'+ex.reps+'"></div><div class="log-field"><label>الراحة (ث)</label><input type="number" min="0" id="crs-'+eid+'" value="'+(o.restSec||ex.restSec)+'" placeholder="'+ex.restSec+'"></div></div><div class="form-group"><label class="form-label">تعليمات إضافية</label><input class="input" id="cn-'+eid+'" value="'+(o.notes||'')+'" placeholder="ملاحظات المدرب..."></div><button class="btn btn-sm btn-primary" onclick="saveCoachOv(\''+eid+'\')">حفظ التعديل</button></div>'});
+  document.getElementById('coachBody').innerHTML=h;
+}
+function saveCoachOv(eid){const ex=EXERCISES_DB[eid];const ov={sets:parseInt(document.getElementById('cs-'+eid)?.value)||ex.sets,reps:document.getElementById('cr-'+eid)?.value||ex.reps,restSec:parseInt(document.getElementById('crs-'+eid)?.value)||ex.restSec,notes:document.getElementById('cn-'+eid)?.value||''};if(ov.sets!==ex.sets||ov.reps!==ex.reps||ov.restSec!==ex.restSec||ov.notes){S.saveCoach(eid,ov);toast('تم حفظ تعديل المدرب')}}
+function resetCoachAll(){if(confirm('هل تريد استعادة جميع الإعدادات الافتراضية للبرنامج الأصلي؟')){S.resetCoach();toast('تم استعادة البرنامج الأصلي');renderCoach()}}
+
+// ===== EXPORT =====
+function renderExport(){
+  document.getElementById('exportBody').innerHTML='<div class="grid grid-2 mb-lg"><div class="card tc"><div style="font-size:2rem;margin-bottom:8px">📊</div><h3 style="margin-bottom:6px">تصدير CSV</h3><p class="muted" style="font-size:.8rem;margin-bottom:14px">سجل التدريب كجدول بيانات</p><button class="btn btn-primary btn-block" onclick="dlCSV()">تصدير CSV</button></div><div class="card tc"><div style="font-size:2rem;margin-bottom:8px">💾</div><h3 style="margin-bottom:6px">نسخة احتياطية</h3><p class="muted" style="font-size:.8rem;margin-bottom:14px">تصدير جميع البيانات بصيغة JSON</p><button class="btn btn-primary btn-block" onclick="dlJSON()">تصدير JSON</button></div></div><div class="card mb-md"><div class="card-head"><span class="card-title">استيراد نسخة</span></div><p class="muted" style="font-size:.8rem;margin-bottom:14px">استعادة بيانات من ملف JSON سابق</p><input type="file" accept=".json" class="input" onchange="impJSON(event)"></div><div class="card"><div class="card-head"><span class="card-title">طباعة</span></div><p class="muted" style="font-size:.8rem;margin-bottom:14px">طباعة الصفحة الحالية</p><button class="btn btn-secondary btn-block" onclick="window.print()">طباعة</button></div>';
+}
+function dlFile(c,fn,type){const b=new Blob(['﻿'+c],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
+function dlCSV(){dlFile(S.exportCSV(),'midmar-log.csv','text/csv;charset=utf-8');toast('تم تصدير CSV')}
+function dlJSON(){dlFile(S.exportAll(),'midmar-backup.json','application/json');toast('تم تصدير النسخة الاحتياطية')}
+function impJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{if(S.importAll(ev.target.result)){toast('تم الاستيراد بنجاح');go('dashboard')}else toast('خطأ في ملف الاستيراد','err')};r.readAsText(f)}
+</script>
+</body>
+</html>
